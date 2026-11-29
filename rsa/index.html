@@ -157,6 +157,19 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .chip{font:500 15px var(--font-body);border:1px solid var(--line);background:#161c21;color:var(--ink);border-radius:2px;padding:4px 12px;cursor:pointer}
 .chip:hover{border-color:var(--cyan-lo);color:var(--cyan-hi)}
 .xref{font:600 13px var(--font-display);letter-spacing:.08em;text-transform:uppercase;background:var(--cyan-soft);border:1px solid var(--cyan-lo);color:var(--cyan);padding:6px 12px;cursor:pointer;align-self:flex-start;display:inline-flex;gap:8px;align-items:center}
+.sol{margin-top:2px}
+.sol > summary{list-style:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font:600 14px var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:var(--cyan-soft);border:1px solid var(--cyan-lo);padding:8px 14px;user-select:none}
+.sol > summary::-webkit-details-marker{display:none}
+.sol > summary::before{content:"▶";font-size:11px;transition:transform .2s}
+.sol[open] > summary::before{transform:rotate(90deg)}
+.sol > summary:hover{background:rgba(71,211,255,.18);color:var(--cyan-hi)}
+.sol > summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.sol .s-close,.sol[open] .s-open{display:none}
+.sol[open] .s-close{display:inline}
+.sol-body{margin-top:12px;padding:14px 16px;border-left:3px solid var(--cyan-lo);background:rgba(0,0,0,.22);display:flex;flex-direction:column;gap:10px}
+.sol-body h5{margin:4px 0 0;font:600 15px var(--font-display);letter-spacing:.06em;color:var(--head)}
+.sol-body h5:first-child{margin-top:0}
+.sol-body a{color:var(--cyan);align-self:flex-start}
 .xref:hover{background:rgba(71,211,255,.18);color:var(--cyan-hi)}
 
 /* Eingaben und Anzeigen */
@@ -1559,6 +1572,18 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
       <div class="plate eve">
         <h3>Zum Nachdenken<small>Darum geht es nächstes Mal</small></h3>
         <p>Ein Zertifikat ist selbst eine Signatur: Eine Stelle bestätigt «Dieses (e, n) gehört Bob». Woher weiss Alice, dass der öffentliche Schlüssel <strong>dieser Stelle</strong> echt ist? Und was wäre, wenn Eve den privaten Schlüssel einer solchen Stelle stehlen könnte?</p>
+        <details class="sol">
+          <summary><span class="s-open">Lösung anzeigen</span><span class="s-close">Lösung ausblenden</span></summary>
+          <div class="sol-body">
+            <h5>Woher weiss Alice, dass der Schlüssel der Stelle echt ist?</h5>
+            <p>Der öffentliche Schlüssel der Stelle steckt selbst in einem Zertifikat, und das ist von einer übergeordneten Stelle signiert. So entsteht eine <strong>Zertifikatskette</strong>: Bob ← Stelle ← übergeordnete Stelle ← …</p>
+            <p>Ganz oben stehen die <strong>Wurzelzertifikate</strong>. Ihre öffentlichen Schlüssel sind schon im Betriebssystem oder im Browser eingebaut. Alice prüft die Kette Signatur für Signatur, bis sie bei einer Wurzel ankommt, die sie kennt. Der Wurzel selbst vertraut sie einfach: Das Vertrauen beginnt damit, dass ihr Gerät echt ist.</p>
+            <h5>Und wenn Eve den privaten Schlüssel einer Stelle stiehlt?</h5>
+            <p>Dann kann Eve selbst Zertifikate ausstellen, zum Beispiel «Dieses <span class="nw">(e, n)</span> gehört Bob», aber mit <strong>ihrem eigenen</strong> Schlüssel. Die Signatur ist echt, Alices Prüfung klappt. Alice verschlüsselt also mit Eves Schlüssel, und Eve kann mitlesen und sich als Bob ausgeben.</p>
+            <p>Das ist wirklich passiert: 2011 wurde bei der niederländischen Stelle <strong>DigiNotar</strong> eingebrochen, und es tauchten gefälschte Zertifikate auf, unter anderem für google.com. Die Browser haben DigiNotar danach aus ihrer Liste gestrichen, die Firma ging bankrott. Darum ist der private Schlüssel einer solchen Stelle das am besten bewachte Geheimnis im ganzen System.</p>
+            <a href="https://de.wikipedia.org/wiki/Public-Key-Infrastruktur" target="_blank" rel="noopener">↗ Public-Key-Infrastruktur (Wikipedia)</a>
+          </div>
+        </details>
       </div>
     </div>
   </div>
