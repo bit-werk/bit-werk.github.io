@@ -45,7 +45,7 @@ em{color:var(--cyan-hi)}
 @keyframes pulse{50%{opacity:.4}}
 
 /* ---------- Kopf ---------- */
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0 14px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:20px;padding-bottom:14px}
 .top .gear{color:#7d8c97;width:46px;height:46px;flex:none;transition:transform 1.6s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 0 6px rgba(71,211,255,.3))}
 .top .gear svg{display:block;width:100%;height:100%}
 h1{font:700 30px/1.1 var(--font-display);margin:0;letter-spacing:.14em;text-transform:uppercase;color:var(--head)}
@@ -55,6 +55,18 @@ h1 b{color:var(--cyan);text-shadow:0 0 14px rgba(71,211,255,.55)}
 .sound{font:600 13px var(--font-display);letter-spacing:.1em;text-transform:uppercase;background:#141a1f;border:1px solid var(--line);color:var(--muted);padding:6px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 .sound[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan-lo)}
 .sound svg{width:16px;height:16px}
+.hbtns{display:flex;gap:8px;align-items:center}
+.sound.qmark{font-size:16px;line-height:1;width:34px;justify-content:center;padding:6px 0;letter-spacing:0}
+.sound.qmark:hover,.sound:hover{color:var(--cyan-hi);border-color:var(--cyan-lo)}
+/* Einführung beim ersten Besuch, später über «?» */
+.intro{padding:0;border:0;background:none;color:inherit;width:min(620px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+.intro::backdrop{background:rgba(3,5,7,.78);-webkit-backdrop-filter:blur(3px) grayscale(.6);backdrop-filter:blur(3px) grayscale(.6)}
+.intro .plate{padding:26px 28px 22px}
+.intro-l{margin:0;display:flex;flex-direction:column;gap:12px}
+.intro-l > div{border-left:3px solid var(--cyan-lo);padding:2px 0 2px 14px}
+.intro-l dt{font:600 13px/1.3 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.intro-l dd{margin:3px 0 0;font-size:17px}
+@media (max-width:520px){ .intro .plate{padding:22px 18px 18px} .intro-l dd{font-size:16px} }
 
 /* ---------- Navigation: Sechskant-Buchsen an einer Energieleitung ---------- */
 .navbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#181e23,#0e1216);border-top:1px solid var(--line2);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(71,211,255,.1),0 12px 22px -14px rgba(0,0,0,.9)}
@@ -167,6 +179,25 @@ input:focus-visible{outline:none;border-color:var(--cyan);box-shadow:0 0 0 1px v
 .hint{font-size:15px;color:var(--muted)}
 .hidden{display:none !important}
 .explain{background:var(--cyan-soft);border:1px dashed var(--cyan-lo);padding:12px 14px;font-size:17px}
+.explain p{margin:0 0 10px} .explain > :last-child{margin-bottom:0}
+.modbox{position:relative;margin:6px 0 14px}
+.modhead{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:10px}
+.modhead .lbl{font:600 13px var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--head)}
+.modpick{display:flex;flex-wrap:wrap;gap:3px}
+.modpick button{min-width:30px;height:30px;padding:0 6px;font:15px var(--font-mono);color:var(--ink);background:#141a1f;border:1px solid var(--line);cursor:pointer}
+.modpick button:hover{border-color:var(--cyan-lo);color:var(--head)}
+.modpick button[aria-pressed="true"]{background:var(--cyan-lo);border-color:var(--cyan);color:#fff;box-shadow:0 0 8px rgba(71,211,255,.35)}
+.modgrid{--m:5;display:grid;width:max-content;max-width:100%;grid-template-columns:auto repeat(var(--m),44px);gap:3px;font:16px/1 var(--font-mono);text-align:center}
+.modgrid span{padding:8px 0;background:rgba(0,0,0,.28);border:1px solid var(--line2);color:var(--ink);transition:background-color .12s,border-color .12s}
+.modgrid .ml{background:none;border-color:transparent;color:var(--cyan);font:600 12px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;padding:10px 8px 6px 0;text-align:right}
+.modgrid .mh{background:none;border-color:transparent;color:var(--cyan);font-weight:700}
+.modgrid [data-c]{cursor:help}
+.modgrid .col{background:rgba(71,211,255,.16);border-color:var(--cyan)}
+.modgrid .mh.col{background:none;border-color:transparent;color:var(--head);text-shadow:0 0 8px rgba(71,211,255,.8)}
+.modgrid .hit{color:#0b0f12;background:var(--amber);border-color:var(--amber);font-weight:700}
+.modtip{position:absolute;z-index:5;max-width:280px;padding:8px 11px;font-size:15px;line-height:1.4;color:var(--ink);background:#0d1216;border:1px solid var(--cyan-lo);box-shadow:0 6px 18px rgba(0,0,0,.6);pointer-events:none}
+.modtip b{color:var(--cyan-hi);font-weight:600}
+@media (max-width:520px){ .modhead{flex-direction:column;align-items:flex-start} .modpick{flex-wrap:nowrap;gap:2px} .modpick button{min-width:0;width:29px;padding:0} .modgrid{width:100%;grid-template-columns:auto repeat(var(--m),minmax(0,1fr));font-size:14px;gap:2px} .modgrid .ml{padding-right:5px} }
 
 /* Fragen, jede mit eigenem Lämpchen */
 .q{position:relative;display:flex;flex-direction:column;gap:9px;padding:15px 40px 15px 16px;border:1px solid var(--line2);background:rgba(0,0,0,.22);transition:border-color .4s,background-color .4s}
@@ -225,6 +256,9 @@ ol.log li span:first-child{word-break:break-all}
 .tx-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 10px}
 .tx-row .field{flex:1 1 260px}
 .pipe{display:flex;flex-direction:column;gap:10px}
+.pp.later{display:none}
+.tx-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px dashed var(--cyan-lo);background:var(--cyan-soft)}
+.tx-stepl{font:600 13px var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
 .pp{display:grid;grid-template-columns:175px 1fr;gap:12px;padding:12px 14px;background:rgba(0,0,0,.25);border:1px solid var(--line2)}
 .pp.good{border-color:var(--good-lo)}
 .pl{font:600 13px/1.4 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
@@ -592,6 +626,8 @@ body.calc-open .calc{transform:none;visibility:visible;transition:transform .45s
 .cp{position:absolute;top:6px;right:6px;width:26px;height:26px;border:1px solid #47340f;background:rgba(0,0,0,.4);color:#c99a52;font-size:14px;cursor:pointer}
 .cp:hover{color:var(--amber);border-color:var(--amber)}
 .cp.ok{color:var(--good);border-color:var(--good-lo)}
+.cp.in{position:static;display:inline-grid;user-select:none;-webkit-user-select:none;place-items:center;width:24px;height:24px;padding:0;margin-left:8px;font:13px/1 var(--font-body);vertical-align:3px;text-shadow:none}
+.big .cp.in{vertical-align:5px}
 .cs-more{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px dashed var(--line);color:var(--dim);font-size:14.5px}
 .cs-more .lk{width:16px;height:16px;flex:none;color:var(--dim)}
 .calc-tab{position:fixed;z-index:36;right:0;top:56%;display:none;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:1px solid var(--cyan-lo);border-right:0;background:linear-gradient(90deg,#16323f,#0d1e26);color:var(--cyan-hi);font:600 13px var(--font-display);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);box-shadow:0 0 18px rgba(71,211,255,.2)}
@@ -657,7 +693,117 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
   .cw{width:36px;height:40px} .track{top:27px}
   .xp{margin-top:10px} .xpl{display:none} .xpbox{height:40px;padding:0 9px} .xpd{height:18px}
 }
-@media (prefers-reduced-motion: reduce){ .xp.glow .xpd,.xp.glow .xpbox{animation:none} }
+/* Abzug */
+.xp.drop .xpd{animation:xpdrop .6s ease-out}
+@keyframes xpdrop{30%{filter:brightness(.85) drop-shadow(0 0 3px #ff8a70) drop-shadow(0 0 12px rgba(255,90,70,.8))}}
+.xpfly.neg{color:#ff9f8a;text-shadow:0 0 8px rgba(255,90,70,.85)}
+.xpchip.neg{background:#ff9f8a}
+.xpchip.zero{background:rgba(255,178,62,.1);color:#ffd480;box-shadow:inset 0 0 0 1px #6b4a14}
+/* Punkte in der Statusleiste: höchstens möglich, nach dem Lösen erreicht */
+.sb-xp{flex:none;color:#ffd480;letter-spacing:.08em;padding:3px 6px;border:1px solid #57401a;background:rgba(255,178,62,.06)}
+.t-read .sb-xp{color:#c99a4c;border-color:#3d2f16;background:none}
+.stage.solved .sb-xp{color:#1a1206;background:#ffc861;border-color:#ffc861}
+.stage.locked .sb-xp{opacity:.5}
+/* Tipps und «Lösen lassen» */
+.help{display:flex;flex-direction:column;gap:8px}
+.help .tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.help .tips:empty{display:none}
+.help .tips li{position:relative;padding:8px 12px 8px 34px;border-left:3px solid var(--amber);background:rgba(255,178,62,.07);font-size:16px;color:var(--ink)}
+.help .tips li svg{position:absolute;left:11px;top:11px;width:15px;height:15px;color:var(--amber)}
+.helprow{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.tipbtn{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:#ffd480;background:rgba(255,178,62,.07);border:1px solid #6b4a14;padding:7px 10px;cursor:pointer}
+.tipbtn:hover{background:rgba(255,178,62,.16);border-color:var(--amber)}
+.tipbtn svg{width:14px;height:14px;flex:none}
+.tipbtn.solve{color:#ffb3a3;border-color:#6b2a20;background:rgba(255,90,70,.07)}
+.tipbtn.solve:hover{background:rgba(255,90,70,.15);border-color:var(--bad)}
+.helpnote{font-size:14.5px;color:var(--muted)}
+.q.solved .helprow,.help.off .helprow{display:none}
+.opt.struck{opacity:.4;text-decoration:line-through}
+.sortrow.given{border-color:#6b4a14}
+.sortrow.given .seg{opacity:.8}
+/* Bilanz */
+.wrapup{display:flex;flex-direction:column;gap:10px}
+.wrg{display:flex;flex-direction:column;gap:10px}
+.wtasks[hidden]{display:none}
+.wr .wbar{display:block}
+.wr{display:grid;grid-template-columns:minmax(0,15em) 1fr 8.5em 12px;align-items:center;gap:6px 16px;padding:9px 13px;border:1px solid var(--line2);background:rgba(0,0,0,.22);width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.wr:hover{border-color:var(--cyan-lo);background:rgba(71,211,255,.05)}
+.wr:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wr .wc{color:var(--dim);font-size:13px;transition:transform .2s;justify-self:end}
+.wr[aria-expanded="true"] .wc{transform:rotate(90deg);color:var(--cyan)}
+.wtasks{display:flex;flex-direction:column;gap:5px;margin:-4px 0 4px 14px;padding:4px 0 2px 12px;border-left:2px solid var(--line2)}
+.wt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;padding:6px 6px 6px 11px;background:rgba(0,0,0,.16);font-size:16px}
+.wt .wtn{min-width:0}
+.wt .wtn b{font-family:var(--font-mono);font-weight:400;color:var(--dim);margin-right:8px}
+.wt .wtv{font:14.5px var(--font-mono);color:#ffd480;white-space:nowrap;text-align:right}
+.wt .wtv small{color:var(--muted)}
+.wt.full .wtv{color:var(--good)}
+.wt.low .wtv{color:var(--bad)}
+.wt .xref{padding:4px 10px;font-size:12px}
+.wt.full .xref{background:none;border-color:var(--line);color:var(--muted)}
+.wcert{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 13px;margin-bottom:4px;border:1px solid var(--m3);background:linear-gradient(90deg,var(--mg),transparent 75%)}
+.wcert svg{width:34px;height:auto;flex:none}
+.wcert > span{flex:1;min-width:12em}
+.wcert b{color:var(--m1);font-weight:600}
+/* Zertifikat */
+.cert{width:min(600px,calc(100vw - 32px))}
+.cert .plate{gap:16px}
+.ccard{--m1:#fff0c2;--m2:#ffc861;--m3:#9c6a14;--mg:rgba(255,200,97,.35);position:relative;text-align:center;padding:20px 22px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:radial-gradient(ellipse at 50% 0%,var(--mg),transparent 62%),repeating-radial-gradient(circle at 50% 38%,rgba(255,255,255,.025) 0 1px,transparent 1px 7px),#0b0f12;
+  box-shadow:inset 0 0 0 1px var(--m3),inset 0 0 0 5px #0b0f12,inset 0 0 0 6px var(--m3),0 0 28px -8px var(--mg)}
+.ctop{align-self:stretch;display:flex;justify-content:space-between;font:600 12px/1 var(--font-display);letter-spacing:.32em;text-transform:uppercase;color:var(--m2)}
+.cbadge svg{display:block;width:118px;height:auto;filter:drop-shadow(0 0 14px var(--mg))}
+.ccard h2{margin:2px 0 0;font:700 30px/1.1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--head)}
+.ccard .clead{margin:0 auto;font-size:19px}
+.ccard .clead b{color:var(--m1);font-family:var(--font-display);letter-spacing:.04em}
+.ckey{font:16px var(--font-mono);color:var(--m2);padding:4px 12px;border-top:1px dashed var(--m3);border-bottom:1px dashed var(--m3)}
+.ccard .cmsg{margin:2px auto 0;max-width:44ch;font-size:16.5px}
+.cstats{font:14.5px var(--font-mono);color:var(--muted)}
+.cstats b{color:var(--m1);font-weight:400}
+.cname{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px;width:min(100%,320px)}
+.cname span{font:600 11px var(--font-display);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.cname input{width:100%;background:none;border:0;border-bottom:1px dashed var(--m3);color:var(--head);font:600 21px/1.3 var(--font-display);letter-spacing:.04em;text-align:center;padding:2px 4px}
+.cname input::placeholder{color:#46525b}
+.cname input:focus{outline:none;border-bottom-color:var(--m2)}
+.cfoot{font:12.5px var(--font-mono);color:var(--dim);overflow-wrap:anywhere}
+.cert .cnext{margin:0;color:var(--muted);font-size:16px}
+.cert .cnext b{color:#ffd480;font-weight:600}
+.ctiers h3{margin:0 0 10px}
+.ctiers ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ctiers li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:6px 12px 6px 8px;border:1px solid var(--line2);background:rgba(0,0,0,.2);font-size:16px}
+.ctiers li svg{width:34px;height:auto;display:block}
+.ctiers li b{color:var(--m2);font-family:var(--font-display);letter-spacing:.04em;font-weight:600}
+.ctiers li .tk{color:var(--muted);font-size:14.5px}
+.ctiers li .tm{font:14.5px var(--font-mono);color:var(--muted);text-align:right;white-space:nowrap}
+.ctiers li.on{border-color:var(--m3);background:linear-gradient(90deg,var(--mg),transparent 70%)}
+.ctiers li.on .tm{color:var(--m1)}
+.ctiers li .tag{display:inline-block;margin-left:8px;padding:0 7px;font:700 11px/1.6 var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:#0b0f12;background:var(--m2);vertical-align:2px}
+.cert .ack .btn.ghost{margin-right:auto}
+.cert[open] .cbadge{animation:cbadge .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cbadge{0%{transform:scale(.4) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:none}}
+.certbtn{flex:none;margin-top:12px;width:40px;height:40px;padding:0;display:grid;place-items:center;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#1b1306,#070502 85%);border:1px solid #57401a;box-shadow:inset 0 0 16px rgba(0,0,0,.9);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.certbtn[hidden]{display:none}
+.certbtn svg{width:26px;height:auto;display:block;transition:transform .15s}
+.certbtn:hover svg{transform:scale(1.1)}
+.certbtn:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}
+.certbtn.new{animation:certnew 1.2s ease-out 2}
+@keyframes certnew{30%{border-color:#ffd480;box-shadow:inset 0 0 16px rgba(0,0,0,.9),0 0 0 0 rgba(255,178,62,0),inset 0 0 18px rgba(255,178,62,.45)}}
+.wr .wn{color:var(--head);font-weight:500;min-width:0}
+.wr .wn b{font-family:var(--font-mono);font-weight:400;color:var(--dim);margin-right:9px}
+.wbar{position:relative;height:12px;background:#0b0f12;border:1px solid var(--line2);overflow:hidden}
+.wbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c98a1c,#ffd480);box-shadow:0 0 8px rgba(255,178,62,.6)}
+.wbar::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--muted);opacity:.55}
+.wr .wv{font:15px var(--font-mono);color:#ffd480;white-space:nowrap;text-align:right}
+.wr .wv small{color:var(--muted)}
+.wr.low{border-color:var(--bad-lo)}
+.wr.low .wbar i{background:linear-gradient(90deg,#8c2a1c,var(--bad));box-shadow:none}
+.wr.low .wv{color:var(--bad)}
+.wtot{display:flex;flex-wrap:wrap;gap:4px 22px;padding-top:4px;font:15px var(--font-mono);color:var(--muted)}
+.wtot b{color:#ffd480;font-weight:400}
+.wmsg .btns{margin-top:10px}
+.wok{color:var(--good);margin:4px 0 0}
+@media (max-width:520px){ .wr{grid-template-columns:1fr auto 12px} .wbar{grid-column:1 / -1;grid-row:2} .wtasks{margin-left:4px;padding-left:8px} .wt{grid-template-columns:minmax(0,1fr) auto;font-size:15px} .wt .xref{grid-column:1 / -1;justify-self:start} .certbtn{margin-top:10px;width:34px} .certbtn svg{width:22px} .ccard{padding:18px 14px 14px} .ccard h2{font-size:25px} .ctiers li{grid-template-columns:28px minmax(0,1fr);padding-right:8px} .ctiers li svg{width:28px} .ctiers li .tm{grid-column:2;text-align:left} .cert .ack{flex-direction:column-reverse;align-items:stretch} .cert .ack .btn.ghost{margin-right:0} .sb-xp{letter-spacing:0;padding:2px 4px} .sbar{gap:7px;padding-right:20px} .sb-state::before{margin-right:5px} .stage.solved:not(.t-read) .sb-state{display:none} }
+@media (prefers-reduced-motion: reduce){ .xp.glow .xpd,.xp.glow .xpbox,.xp.drop .xpd,.cert[open] .cbadge,.certbtn.new{animation:none} }
 </style>
 </head>
 <body>
@@ -669,10 +815,10 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
       <div class="sub">// Asymmetrische Verschlüsselung in sieben Stationen</div>
     </div>
     <div class="grow"></div>
-    <button class="sound" id="sound" type="button"></button>
+    <div class="hbtns"><button class="sound" id="sound" type="button"></button><button class="sound qmark" id="help-open" type="button" aria-label="Worum es hier geht" title="Worum es hier geht" aria-haspopup="dialog">?</button></div>
   </div>
 </header>
-<div class="navbar"><div class="wrap"><nav role="tablist" aria-label="Stationen" id="nav"></nav><div class="xp" id="xp" role="status" aria-live="polite"></div></div></div>
+<div class="navbar"><div class="wrap"><nav role="tablist" aria-label="Stationen" id="nav"></nav><div class="xp" id="xp" role="status" aria-live="polite"></div><button type="button" class="certbtn" id="cert-open" hidden aria-haspopup="dialog" aria-label="Ihr Zertifikat anzeigen" title="Ihr Zertifikat"></button></div></div>
 
 <main class="wrap">
 
@@ -681,7 +827,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
   <div class="stage read" data-id="1.intro" data-title="Einleitung">
     <div class="plate reading">
       <h2>Station 1: Wie schwer ist ein Problem?</h2>
-      <p>Manche Aufgaben erledigt man mit einem cleveren Vorgehen in wenigen Schritten. Bei anderen bleibt nichts anderes übrig, als stur alles auszuprobieren. Wie schwer ein Problem ist, hängt also stark davon ab, ob man <strong>systematisch</strong> vorgehen kann.</p>
+      <p>Manche Aufgaben erledigt man mit einem cleveren Vorgehen in wenigen Schritten. Bei anderen bleibt nichts anderes übrig, als stur alles auszuprobieren. Wie schwer man ein Problem in der Informatik beurteilt, hängt also davon ab, ob man <strong>systematisch</strong> vorgehen kann.</p>
       <p>Das testen Sie an zwei Ratespielen. Der Computer denkt sich eine geheime Zahl x aus, rechnet damit etwas aus und zeigt Ihnen nur das Resultat. Finden Sie x mit möglichst wenigen Versuchen.</p>
       <p>Achten Sie bei jedem Fehlversuch darauf: <em>Was verrät er mir über die richtige Zahl?</em></p>
       <div class="ack"><button class="btn" data-ack>Verstanden, los geht’s</button></div>
@@ -697,15 +843,45 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
         <button class="btn" id="a-go">Prüfen</button>
       </div>
       <div class="counter">Versuche: <b id="a-count">0</b></div>
-      <div class="hint hidden" id="a-tip">Tipp: Wählen Sie jeweils die Mitte des Bereichs, in dem x noch liegen kann.</div>
+      <div id="a-help"></div>
       <ol class="log" id="a-log"></ol>
+    </div>
+  </div>
+
+  <div class="stage" data-id="1.mod" data-lock="shutter" data-title="Rechnen mit Rest">
+    <div class="plate">
+      <h3>Zwischenhalt: Rechnen mit Rest<small>Im nächsten Spiel kommt «mod» vor. Hier bekommen Sie zuerst ein Gefühl dafür. Ihre Zahlen sind ausgelost.</small></h3>
+      <div class="explain">
+        <p><strong>mod</strong> heisst: Man teilt und behält nur den <strong>Rest</strong>. Beispiel: 17 mod 5 = 2, denn 17 = 3 · 5 + 2.</p>
+        <p>Bei mod 5 gibt es also nur die Reste 0, 1, 2, 3 und 4. Zählt man hoch, laufen die Reste im Kreis: 0, 1, 2, 3, 4, dann wieder 0, 1, 2 und so weiter.</p>
+        <p>Die Tabelle unten zeigt das für mod 5: Jede Zahl steht in der Spalte mit ihrem Rest. Die 17 aus dem Beispiel steht in der Spalte «Rest 2». Wählen Sie auch andere Zahlen als 5 und fahren Sie mit der Maus über eine Spalte (auf dem Handy: antippen).</p>
+        <div class="modbox">
+          <div class="modhead"><span class="lbl" id="modcap">Tabelle für mod 5</span><div class="modpick" id="modpick" role="group" aria-label="Zahl hinter mod wählen"></div></div>
+          <div class="modgrid" id="modgrid"></div>
+          <div class="modtip" id="modtip" hidden></div>
+        </div>
+        <p>Eine Uhr rechnet genauso, nämlich mod 24: 3 Stunden nach 23 Uhr ist es nicht 26 Uhr, sondern 2 Uhr. Denn 26 mod 24 = 2.</p>
+      </div>
+      <div class="q" data-group="s1m" id="q1ma" data-hint="Wie oft passt die Zahl hinter «mod» hinein? Was bleibt übrig?">
+        <div class="qtext">a) Wie viel ist <span data-r="m1x"></span> mod <span data-r="m1m"></span>?</div>
+      </div>
+      <div class="q" data-group="s1m" id="q1mb">
+        <div class="qtext">b) Es ist <span data-r="m1h"></span> Uhr. Wie viel Uhr ist es <span data-r="m1a"></span> Stunden später?</div>
+      </div>
+      <div class="q mc" data-group="s1m" data-correct="1" data-ok="Genau. Der Rest ist immer kleiner als die Zahl, durch die man teilt.">
+        <div class="qtext">c) Welche Resultate sind bei «… mod 7» möglich?</div>
+        <div class="opts"><button class="opt">1 bis 7</button><button class="opt">0 bis 6</button><button class="opt">Jede beliebige Zahl</button></div>
+      </div>
+      <div class="q" data-group="s1m" id="q1md">
+        <div class="qtext">d) Und mit einer Potenz: Wie viel ist <span data-r="m1b"></span><sup data-r="m1e"></sup> mod <span data-r="m1n"></span>?</div>
+      </div>
     </div>
   </div>
 
   <div class="stage" data-id="1.b" data-lock="laser" data-title="Spiel B">
     <div class="plate">
       <h3>Spiel B: 2<sup>x</sup> mod 101<small>Gleiches Spiel, aber mit Rest. Hinweise gibt es keine.</small></h3>
-      <div class="explain"><strong>mod 101</strong> heisst: Man teilt durch 101 und behält nur den Rest. Beispiel: 2<sup>10</sup> = 1024 = 10 · 101 + 14, also ist 2<sup>10</sup> mod 101 = 14. Das Resultat liegt deshalb immer zwischen 0 und 100.</div>
+      <div class="explain"><strong>Wie eben geübt:</strong> mod 101 heisst, man teilt durch 101 und behält nur den Rest. Beispiel: 2<sup>10</sup> = 1024 = 10 · 101 + 14, also ist 2<sup>10</sup> mod 101 = 14. Das Resultat liegt deshalb immer zwischen 0 und 100.</div>
       <div class="target"><span class="lbl">Gesucht ist x mit 2<sup>x</sup> mod 101 =</span><span class="big" id="b-target"></span></div>
       <div class="row" style="align-items:flex-end">
         <div class="field"><label for="b-guess">Ihr Tipp für x (1 bis 100)</label><input id="b-guess" inputmode="numeric" autocomplete="off" placeholder="z. B. 50"></div>
@@ -747,7 +923,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
         <tr><td>Zahl mit 600 Stellen</td><td>etwa 2000 Versuche</td><td class="hope">etwa 10<sup>600</sup> Versuche</td></tr>
       </table></div>
       <p>Zum Vergleich: Das ganze Universum besteht aus etwa 10<sup>80</sup> Atomen. Wer nur ausprobieren kann, hat bei grossen Zahlen keine Chance, egal wie schnell der Computer ist.</p>
-      <p class="note"><strong>Bemerkung:</strong> Für 2<sup>x</sup> mod n kennt man etwas schlauere Verfahren als blosses Ausprobieren. Bei grossen Zahlen sind aber auch sie hoffnungslos langsam.</p>
+      <p class="note"><strong>Bemerkung:</strong> Für 2<sup>x</sup> mod n kennt man etwas schlauere Verfahren als blosses Ausprobieren. Bei grossen Zahlen sind aber auch sie extrem langsam.</p>
       <div class="ack"><button class="btn" data-ack>Verstanden</button></div>
     </div>
   </div>
@@ -762,7 +938,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
   <div class="stage read" data-id="2.intro" data-title="Einleitung">
     <div class="plate reading">
       <h2>Station 2: Hin leicht, zurück schwer</h2>
-      <p>Erinnern Sie sich an <strong>Spiel B</strong> aus Station 1 (Stufe 1.3)? Dort hat der Computer 2<sup>x</sup> mod 101 ausgerechnet, und Sie mussten x finden, ganz ohne Hinweise.</p>
+      <p>Erinnern Sie sich an <strong>Spiel B</strong> aus Station 1 (Stufe 1.4)? Dort hat der Computer 2<sup>x</sup> mod 101 ausgerechnet, und Sie mussten x finden, ganz ohne Hinweise.</p>
       <button type="button" class="xref" data-goto="1.b">↗ Spiel B nochmals ansehen</button>
       <p>Eigentlich steckten in diesem Spiel zwei Aufgaben, die in <strong>entgegengesetzte Richtungen</strong> gehen:</p>
       <div class="dir" aria-label="Hinrechnen ist leicht, zurückrechnen ist schwer">
@@ -783,8 +959,9 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
     <div class="plate">
       <h3>Welche Richtung ist leicht?<small>Einwegfunktionen gibt es auch im Alltag. Wählen Sie bei jedem Paar die Richtung, die leicht geht. Dann «Prüfen».</small></h3>
       <div class="sortlist" id="dirlist"></div>
-      <div class="btns"><button class="btn" id="dir-check">Prüfen</button><button class="btn ghost hidden" id="dir-solve">Lösung zeigen</button></div>
+      <div class="btns"><button class="btn" id="dir-check">Prüfen</button></div>
       <div class="fb" id="dir-fb"></div>
+      <div id="dir-help"></div>
     </div>
   </div>
 
@@ -881,8 +1058,9 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
       <h3>Was darf Eve sehen?<small>Ordnen Sie jede Zahl aus dem Beispiel zu und klicken Sie dann auf «Prüfen».</small></h3>
       <button type="button" class="xref" data-review>↺ Noch unklar? Ablauf nochmals ansehen</button>
       <div class="sortlist" id="sort"></div>
-      <div class="btns"><button class="btn" id="sort-check">Prüfen</button><button class="btn ghost hidden" id="sort-solve">Lösung zeigen</button></div>
+      <div class="btns"><button class="btn" id="sort-check">Prüfen</button></div>
       <div class="fb" id="sort-fb"></div>
+      <div id="sort-help"></div>
     </div>
   </div>
 
@@ -930,19 +1108,30 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
   <div class="stage read" data-id="4.text" data-lock="shutter" data-title="Und mit echtem Text?">
     <div class="plate reading">
       <h3>Und mit echtem Text?<small>Bisher waren alle Nachrichten Zahlen. Hier verschlüsseln Sie einen echten Text, mit einem echten Schlüssel: n hat 2048 Bit, also 617 Stellen.</small></h3>
-      <p>RSA rechnet nur mit Zahlen. Für Text braucht es noch drei Dinge: Der Text muss zu einer <strong>Zahl</strong> werden, es kommt <strong>Zufall</strong> dazu, und für lange Texte braucht es einen <strong>Trick</strong>. Probieren Sie es aus.</p>
+      <p>RSA rechnet nur mit Zahlen. Um einen Text zu verschlüsseln, braucht es darum ein paar Schritte:</p>
+      <ol class="hyb">
+        <li><strong>Text → Bytes:</strong> Jedes Zeichen wird nach einer festen Tabelle zu einem oder mehreren Bytes.</li>
+        <li><strong>Bytes → Zahl:</strong> Die Bytes hintereinander gelesen ergeben eine einzige grosse Zahl. Das ist die Nachricht m.</li>
+        <li><strong>Zufall dazu:</strong> Vor m kommen zufällige Bytes. So wird der gleiche Text nicht jedes Mal gleich verschlüsselt.</li>
+        <li><strong>Verschlüsseln:</strong> wie gewohnt mit Bobs öffentlichem Schlüssel.</li>
+        <li><strong>Entschlüsseln:</strong> Bob rechnet mit d zurück, streicht die zufälligen Bytes weg und liest den Text.</li>
+      </ol>
+      <p>Für lange Texte braucht es zusätzlich einen Trick. Der kommt weiter unten.</p>
+      <h4 class="sub">Schauen wir es uns an einem Beispiel an</h4>
+      <p>Geben Sie einen kurzen Text ein und klicken Sie sich mit «Weiter» durch die fünf Schritte.</p>
       <div class="tx-row">
         <div class="field"><label for="tx-in">Ihr Text</label><input id="tx-in" autocomplete="off" placeholder="z. B. hello bob" maxlength="400"></div>
-        <button class="btn" id="tx-go">Verschlüsseln und zurück</button>
+        <button class="btn" id="tx-go">Beispiel starten</button>
       </div>
       <div class="fb" id="tx-fb"></div>
       <div class="pipe hidden" id="tx-pipe">
-        <div class="pp"><div class="pl"><b>1</b>Text → Bytes</div><div class="pv"><div class="bytes" id="tx-bytes"></div><p class="pn">Jedes Zeichen wird nach der Tabelle <strong>UTF-8</strong> zu einem Byte (8 Bit, hier als zwei Hex-Ziffern), Umlaute und Emojis zu mehreren.</p></div></div>
-        <div class="pp"><div class="pl"><b>2</b>Bytes → Zahl</div><div class="pv"><div class="numbox" id="tx-m"></div><p class="pn">Die Bytes hintereinander gelesen sind eine einzige grosse Binärzahl. Das ist die Nachricht m.</p></div></div>
-        <div class="pp"><div class="pl"><b>3</b>Zufall dazu</div><div class="pv"><div class="numbox" id="tx-pad"></div><p class="pn">Vor die Nachricht (<span style="color:var(--cyan-hi)">hell</span>) kommen zufällige Bytes (<span style="color:var(--dim)">grau</span>), bis es 256 Bytes sind. Dieses <strong>Padding</strong> ist nötig: Ohne Zufall gäbe der gleiche Text immer das gleiche c, und Eve könnte Vermutungen wie «ja» oder «nein» selbst verschlüsseln und vergleichen.</p></div></div>
-        <div class="pp"><div class="pl"><b>4</b>Verschlüsseln</div><div class="pv"><div class="numbox" id="tx-c"></div><p class="pn" id="tx-cnote"></p></div></div>
-        <div class="pp good"><div class="pl"><b>5</b>Bob entschlüsselt</div><div class="pv"><p class="pn">c<sup>d</sup> mod n ergibt wieder genau die Zahl aus Schritt 3. Bob streicht das Padding weg und liest die Bytes als UTF-8:</p><div class="tx-out" id="tx-out"></div></div></div>
-        <div class="btns"><button class="btn ghost" id="tx-again">Gleichen Text nochmals verschlüsseln</button></div>
+        <div class="pp" data-step="1"><div class="pl"><b>1</b>Text → Bytes</div><div class="pv"><div class="bytes" id="tx-bytes"></div><p class="pn">Jedes Zeichen wird nach der Tabelle <strong>UTF-8</strong> zu einem Byte (8 Bit, hier als zwei Hex-Ziffern), Umlaute und Emojis zu mehreren.</p></div></div>
+        <div class="pp" data-step="2"><div class="pl"><b>2</b>Bytes → Zahl</div><div class="pv"><div class="numbox" id="tx-m"></div><p class="pn">Die Bytes hintereinander gelesen sind eine einzige grosse Binärzahl. Das ist die Nachricht m.</p></div></div>
+        <div class="pp" data-step="3"><div class="pl"><b>3</b>Zufall dazu</div><div class="pv"><div class="numbox" id="tx-pad"></div><p class="pn">Vor die Nachricht (<span style="color:var(--cyan-hi)">hell</span>) kommen zufällige Bytes (<span style="color:var(--dim)">grau</span>), bis es 256 Bytes sind. Dieses <strong>Padding</strong> ist nötig: Ohne Zufall gäbe der gleiche Text immer das gleiche c, und Eve könnte Vermutungen wie «ja» oder «nein» selbst verschlüsseln und vergleichen.</p></div></div>
+        <div class="pp" data-step="4"><div class="pl"><b>4</b>Verschlüsseln</div><div class="pv"><div class="numbox" id="tx-c"></div><p class="pn" id="tx-cnote"></p></div></div>
+        <div class="pp good" data-step="5"><div class="pl"><b>5</b>Bob entschlüsselt</div><div class="pv"><p class="pn">c<sup>d</sup> mod n ergibt wieder genau die Zahl aus Schritt 3. Bob streicht das Padding weg und liest die Bytes als UTF-8:</p><div class="tx-out" id="tx-out"></div></div></div>
+        <div class="tx-nav" id="tx-nav"><span class="tx-stepl" id="tx-stepl"></span><button type="button" class="btn" id="tx-next">Weiter ▸</button></div>
+        <div class="btns hidden" id="tx-againrow"><button class="btn ghost" id="tx-again">Gleichen Text nochmals verschlüsseln</button></div>
       </div>
       <h4 class="sub">Und längere Texte?</h4>
       <p>In eine Rechnung mit 2048 Bit passen höchstens 245 Bytes Text. Man könnte einen langen Text in Blöcke teilen, aber RSA ist dafür viel zu langsam. In der Praxis kombiniert man RSA mit einem schnellen <strong>symmetrischen</strong> Verfahren wie AES, bei dem beide Seiten denselben Schlüssel brauchen. Das heisst <strong>hybride Verschlüsselung</strong>:</p>
@@ -979,6 +1168,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
       <p>Jetzt wechseln Sie die Seite. Sie haben eine verschlüsselte Nachricht c abgefangen und kennen Bobs öffentlichen Schlüssel (e, n). Den privaten Schlüssel d kennen Sie nicht.</p>
       <p>Ihr Plan hat vier Schritte. Jeder geschaffte Schritt öffnet den nächsten:</p>
       <div class="chain c4"><div class="ch"><b>1</b>n faktorisieren<small>So bekommen Sie p und q.</small></div><div class="ch"><b>2</b>φ(n) berechnen<small>Geht nur mit p und q.</small></div><div class="ch"><b>3</b>d berechnen<small>Genau wie Bob.</small></div><div class="ch"><b>4</b>Entschlüsseln<small>Die Nachricht m lesen.</small></div></div>
+      <p>Vor Schritt 3 machen Sie einen kurzen Zwischenhalt: Dort lernen Sie, was ein <strong>Inverses</strong> ist. Das braucht es, um d zu verstehen.</p>
       <p>Sie rechnen mit dem Rechner und mit zwei Maschinen. Welche Zahl wohin gehört, finden Sie selbst heraus. Zuerst ist Ihr n mit 9 Stellen noch klein. Später können Sie einen grösseren Schlüssel wählen.</p>
       <div class="ack"><button class="btn copper" data-ack>Verstanden</button></div>
     </div>
@@ -1004,6 +1194,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
         <div class="estimate hidden" id="f-est"></div>
         <div class="out hidden" id="f-result"></div>
       </div>
+      <div id="s1-help"></div>
     </div>
   </div>
 
@@ -1018,9 +1209,74 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
     </div>
   </div>
 
+  <div class="stage read" data-id="5.inv" data-lock="shutter" data-title="Zwischenhalt: neutral und invers">
+    <div class="plate reading">
+      <h3>Zwischenhalt: Neutral und invers<small>Zuerst ganz allgemein, ohne mod.</small></h3>
+      <p><strong>Neutrales Element:</strong> Bei jeder Rechenart gibt es eine Zahl, die nichts verändert. Bei der Addition ist das die 0, denn 7 + 0 = 7. Bei der Multiplikation ist es die 1, denn 7 · 1 = 7.</p>
+      <p><strong>Inverses:</strong> Zwei Zahlen, die zusammen das neutrale Element ergeben, heissen <strong>invers</strong> zueinander. Sie gehören zusammen.</p>
+      <div class="tbl"><table>
+        <tr><th>Rechenart</th><th>neutral</th><th>invers zu 7</th><th>denn</th></tr>
+        <tr><td>Addition</td><td>0</td><td>−7</td><td>7 + (−7) = 0</td></tr>
+        <tr><td>Multiplikation</td><td>1</td><td>1/7</td><td>7 · 1/7 = 1</td></tr>
+      </table></div>
+      <p><strong>Wozu das gut ist:</strong> Mit dem Inversen macht man eine Rechnung rückgängig. Wer eine Zahl mit 7 multipliziert und danach mit 1/7, ist wieder bei der Zahl, mit der er angefangen hat. Genau das braucht Bob: d soll rückgängig machen, was e angerichtet hat.</p>
+      <div class="ack"><button class="btn" data-ack>Verstanden</button></div>
+    </div>
+  </div>
+
+  <div class="stage" data-id="5.invA" data-lock="iris" data-title="Inverse finden">
+    <div class="plate">
+      <h3>Inverse finden<small>Drei kurze Fragen zum Zwischenhalt.</small></h3>
+      <div class="q mc" data-group="s5ia" data-correct="1" data-ok="Genau: 12 + (−12) = 0, das neutrale Element der Addition.">
+        <div class="qtext">a) Welche Zahl ist bei der Addition invers zu 12?</div>
+        <div class="opts"><button class="opt">1/12</button><button class="opt">−12</button><button class="opt">0</button></div>
+      </div>
+      <div class="q mc" data-group="s5ia" data-correct="0" data-ok="Genau: 4 · 1/4 = 1, das neutrale Element der Multiplikation.">
+        <div class="qtext">b) Welche Zahl ist bei der Multiplikation invers zu 4?</div>
+        <div class="opts"><button class="opt">1/4</button><button class="opt">−4</button><button class="opt">1</button></div>
+      </div>
+      <div class="q mc" data-group="s5ia" data-correct="2" data-ok="Genau: 45 · 1/5 = 9. Das Inverse macht «mal 5» rückgängig.">
+        <div class="qtext">c) Jemand hat 9 · 5 = 45 gerechnet. Womit kommt man von 45 wieder zur 9 zurück?</div>
+        <div class="opts"><button class="opt">mit − 5</button><button class="opt">mit · 5</button><button class="opt">mit · 1/5</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage read" data-id="5.invm" data-lock="code" data-title="Inverses modulo">
+    <div class="plate reading">
+      <h3>Das Inverse beim Rechnen mit mod</h3>
+      <p>Bei mod 10 gibt es nur die ganzen Zahlen 0 bis 9. Einen Bruch wie 1/7 gibt es nicht. Das neutrale Element der Multiplikation ist aber immer noch die 1. Trotzdem kann es eine ganze Zahl geben, die mit 7 multipliziert den Rest 1 ergibt:</p>
+      <div class="explain formula-big">7 · 3 = 21 und 21 mod 10 = 1</div>
+      <p>Also ist 3 das Inverse von 7 modulo 10. Man nennt es das <strong>multiplikative Inverse modulo 10</strong>. Allgemein: d ist das Inverse von e modulo m, wenn e · d mod m = 1.</p>
+      <p><strong>Nicht jede Zahl hat eines.</strong> 2 · d ist immer gerade und hat darum bei mod 10 nie den Rest 1. Ein Inverses gibt es genau dann, wenn e und m keinen gemeinsamen Teiler haben (ausser 1).</p>
+      <h4 class="sub">Bei RSA</h4>
+      <p>Bob rechnet modulo φ(n): Sein d ist das Inverse von e modulo φ(n), also e · d mod φ(n) = 1. Darum darf er e nicht ganz beliebig wählen. e darf mit φ(n) keinen gemeinsamen Teiler haben, sonst gibt es kein d.</p>
+      <p>Bei kleinen Zahlen findet man d durch Ausprobieren. Bei 600 Stellen geht das nicht mehr. Der <strong>erweiterte euklidische Algorithmus</strong> findet d aber trotzdem in Sekundenbruchteilen. Wie er funktioniert, schauen wir hier nicht an. Wichtig ist: Wer e und φ(n) kennt, bekommt d sofort. Und φ(n) kennt nur, wer p und q kennt.</p>
+      <p class="note"><strong>Bemerkung:</strong> Warum kommt beim Entschlüsseln c<sup>d</sup> mod n wieder m heraus, obwohl e und d modulo φ(n) zusammengehören und nicht modulo n? Das ist höhere Zahlentheorie. Wir nehmen es hier als gegeben<button type="button" class="ib" data-info="euler" aria-label="Für Neugierige: warum es klappt">i</button>.</p>
+      <div class="ack"><button class="btn" data-ack>Verstanden</button></div>
+    </div>
+  </div>
+
+  <div class="stage" data-id="5.invB" data-lock="laser" data-title="Inverses modulo">
+    <div class="plate">
+      <h3>Inverses modulo<small>Ihre Zahlen sind ausgelost. Der Rechner hilft beim Ausprobieren.</small></h3>
+      <div class="q" data-group="s5ib" id="q5ia">
+        <div class="qtext">a) Finden Sie das Inverse von <span data-r="i5a"></span> modulo <span data-r="i5m"></span>, also die Zahl d zwischen 1 und <span data-r="i5m1"></span> mit <span data-r="i5a"></span> · d mod <span data-r="i5m"></span> = 1.</div>
+      </div>
+      <div class="q mc" data-group="s5ib" data-correct="1" data-ok="Genau. 4 und 10 haben den gemeinsamen Teiler 2. Darum gibt es kein Inverses.">
+        <div class="qtext">b) Hat 4 ein Inverses modulo 10?</div>
+        <div class="opts"><button class="opt">Ja, nämlich 1/4</button><button class="opt">Nein: 4 · d ist immer gerade und hat bei mod 10 nie den Rest 1</button><button class="opt">Ja, nämlich 6, denn 4 + 6 = 10</button></div>
+      </div>
+      <div class="q mc" data-group="s5ib" data-correct="2" data-ok="Genau. 10 und 40 haben gemeinsame Teiler, also gibt es zu e = 10 kein d.">
+        <div class="qtext">c) Im Beispiel aus Station 3 ist φ(n) = (5 − 1)(11 − 1) = 40. Welches e darf Bob <strong>nicht</strong> wählen?</div>
+        <div class="opts"><button class="opt">e = 3</button><button class="opt">e = 7</button><button class="opt">e = 10</button></div>
+      </div>
+    </div>
+  </div>
+
   <div class="stage" data-id="5.d" data-lock="boot" data-title="Schritt 3: d berechnen">
     <div class="plate eve">
-      <h3>Schritt 3: Privaten Schlüssel d berechnen<small>d ist das multiplikative Inverse von e modulo φ(n)<button type="button" class="ib" data-info="d" aria-label="Was heisst multiplikatives Inverses?">i</button>. Das heisst: e · d mod φ(n) = 1. Gefunden wird d mit dem erweiterten euklidischen Algorithmus. Den rechnet die Maschine für Sie.</small></h3>
+      <h3>Schritt 3: Privaten Schlüssel d berechnen<small>Wie im Zwischenhalt: d ist das Inverse von e modulo φ(n), also e · d mod φ(n) = 1<button type="button" class="ib" data-info="d" aria-label="Was heisst multiplikatives Inverses?">i</button>. Die Maschine rechnet den erweiterten euklidischen Algorithmus für Sie.</small></h3>
       <div class="evenotes"></div>
       <div class="machine">
         <h4><span class="led on"></span>Inverse-Maschine<small>erweiterter euklidischer Algorithmus</small></h4>
@@ -1107,11 +1363,12 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
 
   <div class="stage" data-id="6.b" data-lock="laser" data-title="Teil B: Wer fälscht hier?">
     <div class="plate eve">
-      <h3>Teil B: Wer fälscht hier?<small>Die Zahl vorne steht für eine Mitteilung. Öffentlicher Schlüssel der Lehrperson: e = 17, n = <span data-r="t6n"></span></small></h3>
+      <h3>Teil B: Wer fälscht hier?<small>Die Zahl vorne steht für eine Mitteilung. Öffentlicher Schlüssel der Lehrperson: e = 17, n = <span data-r="t6n" data-cp="n"></span></small></h3>
       <p>Ihre Lehrperson hat vier Mitteilungen mit Signatur veröffentlicht. Einige wurden gefälscht. Prüfen Sie jede Signatur mit dem Rechner. Denken Sie an Teil A: Was muss herauskommen, wenn man eine echte Signatur mit dem öffentlichen Schlüssel rechnet?</p>
       <div class="sortlist" id="fakes"></div>
-      <div class="btns"><button class="btn copper" id="fake-check">Prüfen</button><button class="btn ghost hidden" id="fake-solve">Lösung zeigen</button></div>
+      <div class="btns"><button class="btn copper" id="fake-check">Prüfen</button></div>
       <div class="fb" id="fake-fb"></div>
+      <div id="fake-help"></div>
     </div>
   </div>
 
@@ -1220,7 +1477,7 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
         <li>Er schickt die Nachricht m zusammen mit s.</li>
         <li>Alice berechnet H(m) selbst und vergleicht mit s<sup>e</sup> mod n.</li>
       </ol>
-      <p>Sind beide gleich, weiss Alice zweierlei: Die Nachricht stammt von Bob, und unterwegs hat niemand etwas verändert. Fälschen kann Eve nicht. Sie bräuchte entweder d oder einen Text zu einem vorgegebenen Fingerabdruck, und beides ist hoffnungslos.</p>
+      <p>Sind beide gleich, weiss Alice zweierlei: Die Nachricht stammt von Bob, und unterwegs hat niemand etwas verändert. Fälschen kann Eve nicht. Sie bräuchte entweder d oder einen Text zu einem vorgegebenen Fingerabdruck, und beides ist extrem aufwändig.</p>
       <h4 class="sub">Zwei Fragen bleiben</h4>
         <div class="followup" style="margin-top:0">
           <div class="fu"><h4>Anmelden mit einer Challenge</h4>
@@ -1244,8 +1501,15 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
   <div class="stage read" data-id="7.intro" data-title="Einleitung">
     <div class="plate reading">
       <h2>Station 7: RSA auf einen Blick</h2>
-      <p>Geschafft! Sie haben alle Stationen gelöst. Gleich öffnet sich eine Übersicht mit allem Wichtigen, zum Nachschlagen und Wiederholen.</p>
-      <div class="ack"><button class="btn" data-ack>Übersicht öffnen</button></div>
+      <p>Geschafft! Sie haben alle Stationen gelöst. Gleich sehen Sie Ihre Bilanz: wie viele Punkte Sie in jeder Station geholt haben. Dazu gibt es ein Zertifikat mit Ihrer Stufe. Darunter öffnet sich eine Übersicht mit allem Wichtigen, zum Nachschlagen und Wiederholen.</p>
+      <div class="ack"><button class="btn" data-ack>Bilanz und Übersicht öffnen</button></div>
+    </div>
+  </div>
+
+  <div class="stage show" data-id="7.xp" data-lock="code" data-title="Ihre Bilanz">
+    <div class="plate">
+      <h3>Ihre Bilanz<small>So viele Punkte haben Sie in den Aufgaben jeder Station geholt, verglichen mit dem, was möglich war. Die gestrichelte Linie markiert die Hälfte. Öffnen Sie eine Station, um einzelne Aufgaben nochmals zu lösen.</small></h3>
+      <div class="wrapup" id="wrapup"></div>
     </div>
   </div>
 
@@ -1270,8 +1534,8 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
             <tr><td>Bob, einmal</td><td>n = p · q, dazu d aus p und q</td><td class="yes">leicht</td></tr>
             <tr><td>Alice</td><td>c = m<sup>e</sup> mod n</td><td class="yes">leicht</td></tr>
             <tr><td>Bob</td><td>m = c<sup>d</sup> mod n</td><td class="yes">leicht</td></tr>
-            <tr><td>Eve, Weg 1</td><td>n faktorisieren, um d zu finden</td><td class="hope">hoffnungslos</td></tr>
-            <tr><td>Eve, Weg 2</td><td>die e-te Wurzel von c modulo n ziehen, also m mit m<sup>e</sup> mod n = c finden</td><td class="hope">hoffnungslos</td></tr>
+            <tr><td>Eve, Weg 1</td><td>n faktorisieren, um d zu finden</td><td class="hope">extrem aufwändig</td></tr>
+            <tr><td>Eve, Weg 2</td><td>die e-te Wurzel von c modulo n ziehen, also m mit m<sup>e</sup> mod n = c finden</td><td class="hope">extrem aufwändig</td></tr>
           </table></div>
         </div>
         <div class="plate">
@@ -1346,12 +1610,53 @@ body.calc-avail:not(.calc-open) .calc-tab{display:flex}
 <div class="ctoast" id="ctoast" role="status" aria-live="polite"></div>
 <div id="veil"></div>
 <div class="pop" id="pop" role="dialog" aria-label="Erklärung" hidden></div>
+<dialog class="intro" id="intro" aria-labelledby="intro-h">
+  <div class="plate reading">
+    <h2 id="intro-h">Willkommen im RSA-Labor</h2>
+    <dl class="intro-l">
+      <div><dt>Worum es geht</dt><dd>In sieben Stationen lernen Sie RSA kennen: die Mathematik dahinter, wie man damit Nachrichten verschlüsselt und signiert und warum Eve sie trotzdem nicht knacken kann.</dd></div>
+      <div><dt>Punkte</dt><dd>Oben rechts sehen Sie Ihre XP. Jede gelöste Aufgabe bringt Punkte, Fehlversuche geben weniger. Ein <strong>Tipp</strong> kostet jeweils ein Viertel der Punkte: ohne Tipp 100 XP, mit einem 75, mit zweien 50. Lassen Sie eine Aufgabe lösen, kostet das 10 XP. Jedes gelesene Briefing bringt 50 XP, so reichen Ihre Punkte immer. Am Schluss erhalten Sie ein Zertifikat mit Ihrer Stufe.</dd></div>
+      <div><dt>Werkzeuge</dt><dd>Am rechten Rand erscheint bald ein Rechner. Je weiter Sie kommen, desto mehr Funktionen hat er.</dd></div>
+    </dl>
+    <div class="ack"><button class="btn" type="button" id="intro-go">Los geht’s</button></div>
+  </div>
+</dialog>
+<dialog class="intro cert" id="cert" aria-labelledby="cert-h">
+  <div class="plate reading">
+    <div class="ccard" id="cert-card">
+      <div class="ctop"><span>Zertifikat</span><span>RSA-Labor</span></div>
+      <div class="cbadge" id="cert-badge"></div>
+      <h2 id="cert-h"></h2>
+      <p class="clead" id="cert-lead"></p>
+      <div class="ckey" id="cert-key"></div>
+      <p class="cmsg" id="cert-msg"></p>
+      <div class="cstats" id="cert-stats"></div>
+      <label class="cname"><span>Ausgestellt für</span><input id="cert-name" autocomplete="name" maxlength="40" placeholder="Ihr Name"></label>
+      <div class="cfoot" id="cert-foot"></div>
+    </div>
+    <p class="cnext" id="cert-next"></p>
+    <section class="ctiers" aria-labelledby="cert-th">
+      <h3 id="cert-th">Die Stufen<small>Je länger der Schlüssel, desto sicherer. Es zählen die Punkte aus den Aufgaben, pro Aufgabe Ihr bestes Ergebnis. Mit «Nochmals» können Sie sich also nur verbessern. Der Glückstreffer in Spiel B ist ein Bonus.</small></h3>
+      <ol id="cert-tiers"></ol>
+    </section>
+    <div class="ack"><button class="btn ghost" type="button" id="cert-retry">↻ Aufgaben nochmals lösen</button><button class="btn" type="button" id="cert-close">Weiter</button></div>
+  </div>
+</dialog>
 <template id="i-d">
   <h5>Wie Bob d findet</h5>
   <p>d ist das <strong>multiplikative Inverse</strong> von e modulo <span class="nw">(p − 1)(q − 1)</span>. Das heisst: e · d geteilt durch <span class="nw">(p − 1)(q − 1)</span> ergibt Rest 1.</p>
   <p class="ex">(5 − 1)(11 − 1) = 40<br>7 · 23 = 161 = 4 · 40 + <b>1</b></p>
   <p>Mit dem <strong>erweiterten euklidischen Algorithmus</strong> findet ein Computer d in Sekundenbruchteilen, auch bei 600 Stellen. Aber nur, wer p und q kennt, kann <span class="nw">(p − 1)(q − 1)</span> ausrechnen.</p>
+  <p>Ganz beliebig ist e nicht: e darf mit <span class="nw">(p − 1)(q − 1)</span> keinen gemeinsamen Teiler haben, sonst gibt es kein passendes d. Mehr dazu in Station 5.</p>
   <a href="https://de.wikipedia.org/wiki/Erweiterter_euklidischer_Algorithmus" target="_blank" rel="noopener">↗ Erweiterter euklidischer Algorithmus (Wikipedia)</a>
+</template>
+<template id="i-euler">
+  <h5>Für Neugierige: der Satz von Euler</h5>
+  <p>Haben m und n keinen gemeinsamen Teiler, dann gilt m<sup>φ(n)</sup> mod n = 1.</p>
+  <p>Weil e · d mod φ(n) = 1 ist, gilt e · d = k · φ(n) + 1 für eine ganze Zahl k. Damit:</p>
+  <p class="ex">c<sup>d</sup> = m<sup>e · d</sup> = (m<sup>φ(n)</sup>)<sup>k</sup> · m<br>mod n: 1<sup>k</sup> · m = m</p>
+  <p>Dass es sogar für alle m klappt, braucht noch etwas mehr Zahlentheorie.</p>
+  <a href="https://de.wikipedia.org/wiki/Satz_von_Euler" target="_blank" rel="noopener">↗ Satz von Euler (Wikipedia)</a>
 </template>
 <template id="i-phi">
   <h5>Was ist φ(n)?</h5>
@@ -1433,12 +1738,21 @@ const Snd = (() => {
     soft(){ tone(1318.5, 0, 0.25, 0.05, "triangle"); },
     tick(f){ tone(f || 1900, 0, 0.022, 0.028, "square"); },
     ding(){ tone(2093, 0, 0.35, 0.05, "triangle"); tone(3136, 0.06, 0.4, 0.025, "triangle"); },
+    drop(){ tone(740, 0, 0.1, 0.04, "triangle"); tone(494, 0.09, 0.24, 0.04, "triangle"); },
     fanfare(){ [523.25, 659.25, 784, 1046.5, 1318.5].forEach((f, i) => { tone(f, i*0.09, 0.9, 0.06, "triangle"); tone(f, i*0.09, 0.12, 0.022, "square"); }); }
   };
 })();
 function renderSound(){ $("sound").innerHTML = (Snd.on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Ton an' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>Ton aus'); $("sound").setAttribute("aria-pressed", Snd.on ? "true" : "false"); }
 $("sound").addEventListener("click", () => { Snd.on = !Snd.on; renderSound(); if (Snd.on) Snd.ok(); });
 renderSound();
+
+/* ---------- Einführung: erscheint beim ersten Besuch, danach über «?» ---------- */
+const intro = $("intro");
+function openIntro(){ if (intro.open) return; try { intro.showModal(); } catch(e){ intro.setAttribute("open", ""); } $("intro-go").focus({ preventScroll: true }); }
+$("help-open").addEventListener("click", () => { Snd.click(); openIntro(); });
+$("intro-go").addEventListener("click", () => intro.close());
+intro.addEventListener("click", e => { if (e.target === intro) intro.close(); });   // Klick neben die Platte
+intro.addEventListener("close", () => { if (!S.intro){ S.intro = true; save(); } });
 
 /* ---------- Hilfen ---------- */
 const anim = (el, kf, o) => { try { return el.animate(kf, Object.assign({ fill: "forwards" }, o)).finished.catch(() => {}); } catch(e){ return Promise.resolve(); } };
@@ -1450,6 +1764,8 @@ function egcd(a, b){ let [r0,r1,s0,s1] = [a,b,1n,0n]; while (r1){ const q = r0 /
 function modInv(a, m){ const [g, s] = egcd(((a % m) + m) % m, m); if (g !== 1n) return null; return ((s % m) + m) % m; }
 const sup = s => "<sup>" + s + "</sup>";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+// Kopierknopf hinter einer Zahl (ohne Hochkommas, damit sie direkt in ein Feld passt)
+const cpB = (v, what) => '<button type="button" class="cp in" data-val="' + esc(String(v)) + '" title="' + esc(what) + ' kopieren" aria-label="' + esc(what) + ' kopieren">⧉</button>';
 function setFb(el, ok, txt){ el.className = "fb " + (ok ? "ok" : "no"); el.textContent = txt; }
 function navH(){ const n = document.querySelector(".navbar"); return n ? n.getBoundingClientRect().height : 0; }
 function scrollToEl(el, smooth, h){
@@ -1476,6 +1792,7 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) 
 
 /* ---------- Punkte (XP): pro Aufgabe zählt das beste Ergebnis, «Nochmals» kann es also nur verbessern ---------- */
 if (!S.xp || typeof S.xp.t !== "number") S.xp = { t: 0, got: {} };
+S.xp.got = S.xp.got || {}; S.xp.t = Object.values(S.xp.got).reduce((a, v) => a + v, 0);   // Total immer aus den Einzelergebnissen
 const XP = (() => {
   const box = $("xp");
   box.innerHTML = '<div class="xpbox"><span class="xpl">XP</span><svg class="xpd" aria-hidden="true"></svg></div><div class="xpfly" aria-hidden="true"></div>';
@@ -1499,43 +1816,115 @@ const XP = (() => {
     segs.forEach((g, i) => { const on = pad[i] === " " ? "" : DIG[+pad[i]]; for (const k in g) g[k].classList.toggle("on", on.includes(k)); });
     box.setAttribute("aria-label", "Punkte: " + val);
   }
-  let shown = S.xp.t, target = S.xp.t, raf = 0, lastTick = 0, startAt = 0;
-  draw(shown);
-  function glow(){ box.classList.remove("glow"); void box.offsetWidth; box.classList.add("glow"); }
+  let shown = S.xp.t, target = S.xp.t, raf = 0, lastTick = 0, startAt = 0, up = true;
+  draw(Math.max(0, shown));
+  function glow(cls){ box.classList.remove("glow", "drop"); void box.offsetWidth; box.classList.add(cls); }
   function step(now){
     if (now < startAt){ raf = requestAnimationFrame(step); return; }
     const left = target - shown;
-    shown += Math.max(1, Math.ceil(left * 0.09));
-    if (shown > target) shown = target;
-    draw(shown);
-    if (now - lastTick > 42){ lastTick = now; Snd.tick(1500 + Math.min(900, (shown % 1000) * 0.9)); }
-    if (shown < target){ raf = requestAnimationFrame(step); return; }
-    raf = 0; glow(); Snd.ding();
+    if (left){ shown += Math.sign(left) * Math.max(1, Math.ceil(Math.abs(left) * 0.09)); if ((left > 0 && shown > target) || (left < 0 && shown < target)) shown = target; }
+    draw(Math.max(0, shown));
+    if (now - lastTick > 42){ lastTick = now; Snd.tick(left >= 0 ? 1500 + Math.min(900, (shown % 1000) * 0.9) : 760); }
+    if (shown !== target){ raf = requestAnimationFrame(step); return; }
+    raf = 0;
+    if (up){ glow("glow"); Snd.ding(); } else { glow("drop"); Snd.drop(); }
   }
-  function flyOut(txt){
-    fly.textContent = txt;
+  function flyOut(txt, neg){
+    fly.textContent = txt; fly.classList.toggle("neg", !!neg);
     if (RM){ fly.style.opacity = 1; setTimeout(() => { fly.style.opacity = 0; }, 1600); return; }
     anim(fly, [{ opacity: 0, transform: "translateY(-8px) scale(.9)" }, { opacity: 1, transform: "translateY(0) scale(1.08)", offset: .12 }, { opacity: 1, transform: "translateY(2px) scale(1)", offset: .75 }, { opacity: 0, transform: "translateY(10px)" }], { duration: 1900, easing: "ease-out", fill: "forwards" });
   }
-  // Punkte vergeben. Zählt nur, was über dem bisher besten Ergebnis für diese Aufgabe liegt.
+  function chip(el, txt, cls){ const c = document.createElement("span"); c.className = "xpchip" + (cls ? " " + cls : ""); c.textContent = txt; el.appendChild(c); }
+  const has = id => Object.prototype.hasOwnProperty.call(S.xp.got, id);
+  // Punkte vergeben. Pro Aufgabe zählt das beste Ergebnis; «Lösen lassen» ist ein negatives Ergebnis.
   function award(id, pts, chipIn, note){
     pts = Math.round(pts || 0);
-    const prev = S.xp.got[id] || 0;
-    if (pts <= prev) return 0;
+    const prev = has(id) ? S.xp.got[id] : 0;
+    if (has(id) && pts <= prev){ if (chipIn && pts < prev) chip(chipIn, "Ihr bestes Ergebnis bleibt: " + prev + " XP", "zero"); return 0; }
     const add = pts - prev; S.xp.got[id] = pts; S.xp.t += add; save();
-    target = S.xp.t;
-    if (chipIn){ const c = document.createElement("span"); c.className = "xpchip"; c.textContent = "+" + add + " XP" + (note ? " · " + note : ""); chipIn.appendChild(c); }
-    flyOut("+" + add + (note ? " · " + note : ""));
-    if (RM){ shown = target; draw(shown); return add; }
+    xpChanged(id);
+    const sign = add > 0 ? "+" : add < 0 ? "−" : "", tail = note ? " · " + note : "";
+    if (chipIn) chip(chipIn, sign + Math.abs(add) + " XP" + tail, add > 0 ? "" : add < 0 ? "neg" : "zero");
+    if (!add) return 0;
+    up = add > 0; target = S.xp.t;
+    flyOut(sign + Math.abs(add) + tail, add < 0);
+    if (RM){ shown = target; draw(Math.max(0, shown)); return add; }
     if (!raf){ startAt = performance.now() + 280; raf = requestAnimationFrame(step); }
     return add;
   }
-  return { award };
+  // Still nachtragen, z. B. Briefings, die vor dem Punktesystem gelesen wurden
+  function silent(id, pts){ if (has(id)) return; S.xp.got[id] = pts; S.xp.t += pts; target = shown = S.xp.t; draw(Math.max(0, shown)); save(); }
+  return { award, silent, has };
 })();
 // Punkte je nach Anzahl Fehlversuche
 const XPQ = t => [100, 60, 40, 25][Math.min(t, 3)];          // Eingabe
 const XPMC = t => [100, 40, 10][Math.min(t, 2)];              // Auswahl mit drei Möglichkeiten
 const XPLIST = (rows, checks) => rows * 40 * [1, .5, .25, .1][Math.min(checks, 3)];   // Zuordnungen
+// Briefing gelesen; «Lösen lassen» zieht ab. Die Briefings decken alle Abzüge, man bleibt also nie stecken (Prüfung beim Aufbau unten).
+const XPR = { read: 50, solve: -10 };
+// Tipps: Jeder angenommene Tipp kostet ein Viertel der Punkte (100 → 75 → 50 → 25), selber lösen bringt aber immer etwas
+const TIPF = [1, .75, .5, .25];
+const withTips = (pts, used) => used ? Math.max(5, Math.round(pts * TIPF[Math.min(used, TIPF.length - 1)] / 5) * 5) : pts;
+const tipTag = used => used ? "mit " + used + (used === 1 ? " Tipp" : " Tipps") : "";
+const sgn = v => v < 0 ? "−" + (-v) : String(v);   // echtes Minuszeichen
+const XPI = {};   // jede Punktequelle: { st: Stufe, max: höchstens, min: schlechtestes Ergebnis }
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const BULB = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5.7 11.3C4.4 10.3 3.6 8.9 3.6 7.3a4.4 4.4 0 0 1 8.8 0c0 1.6-.8 3-2.1 4"/><path d="M5.9 11.3h4.2M6.2 13.2h3.6M6.9 15h2.2"/></svg>';
+/* Tipps: einer nach dem anderen, danach «Lösen lassen». Jeder Tipp senkt die XP der Frage, «Lösen lassen» zieht XP ab. */
+function helper(host, o){
+  const box = document.createElement("div"); box.className = "help";
+  box.innerHTML = '<ol class="tips" aria-live="polite"></ol><div class="helprow"><button type="button" class="tipbtn"></button><span class="helpnote"></span></div>';
+  host.appendChild(box);
+  const list = box.querySelector(".tips"), btn = box.querySelector(".tipbtn"), note = box.querySelector(".helpnote");
+  const h = { used: 0, auto: false };
+  const more = () => h.used < o.tips.length && (!o.can || o.can());
+  function paint(){
+    if (more()){ btn.className = "tipbtn"; btn.innerHTML = BULB + (h.used ? "Noch ein Tipp" : "Tipp holen"); note.textContent = "Jeder Tipp kostet ein Viertel der XP."; }
+    else { btn.className = "tipbtn solve"; btn.textContent = "Lösen lassen (−" + (-XPR.solve) + " XP)"; note.textContent = ""; }
+  }
+  btn.addEventListener("click", () => {
+    if (o.done && o.done()) return;
+    if (more()){
+      const li = document.createElement("li"); li.innerHTML = BULB + "<span>" + o.tips[h.used]() + "</span>"; h.used++;
+      list.appendChild(li); paint(); Snd.click();
+      if (!RM) anim(li, [{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 300, fill: "none" });
+      return;
+    }
+    h.auto = true; o.solve();
+  });
+  h.reset = () => { h.used = 0; h.auto = false; list.innerHTML = ""; box.classList.remove("off"); paint(); };
+  h.off = () => box.classList.add("off");
+  paint();
+  return h;
+}
+const calcTip = (x, y, n) => "Im Rechner unter «Modulo» mit x<sup>y</sup> mod n: x = " + x + ", hoch y = " + y + ", mod n = " + n + ".";
+// Tipps für die Eingabefragen (Gruppe.Nummer). Die Zahlen sind die ausgelosten.
+const TIPS = {
+  "s1m.0": [() => "Wie oft passt " + R.m1.m + " ganz in " + R.m1.x + "? Was dann noch übrig bleibt, ist der Rest.",
+            () => { const M = R.m1, k = Math.floor(M.x / M.m); return M.m + " passt " + k + "-mal in " + M.x + ", denn " + k + " · " + M.m + " = " + k * M.m + ". Wie viel fehlt dann noch bis " + M.x + "?"; }],
+  "s1m.1": [() => "Zählen Sie die Stunden zuerst einfach dazu. Nach 24 Uhr beginnt die Uhr wieder bei 0, also rechnen Sie danach mod 24.",
+            () => R.m1.h + " + " + R.m1.a + " = " + (R.m1.h + R.m1.a) + ". Wie viel ist " + (R.m1.h + R.m1.a) + " mod 24?"],
+  "s1m.3": [() => "Rechnen Sie zuerst " + R.m1.b + "<sup>" + R.m1.e + "</sup> aus. Dann teilen Sie durch " + R.m1.n + " und behalten nur den Rest.",
+            () => { const M = R.m1, v = M.b ** M.e; return M.b + "<sup>" + M.e + "</sup> = " + v + ". Teilen Sie " + v + " im Rechner durch " + M.n + ": Der Rest ist die Antwort."; }],
+  "s2f.0": [() => "Nehmen Sie den Rechner am rechten Rand: " + R.f2.a + " mal " + R.f2.b + "."],
+  "s2f.1": [() => "Teilen Sie mit dem Werkzeug durch eine Primzahl nach der anderen, von klein nach gross. Sobald eine ganze Zahl herauskommt, haben Sie beide Primzahlen.",
+            () => "Die kleinere der beiden Primzahlen ist " + R.f2.p + ". Die andere bekommen Sie, wenn Sie " + R.f2.p * R.f2.q + " durch " + R.f2.p + " teilen."],
+  "s4.0": [() => "Alice verschlüsselt mit Bobs öffentlichem Schlüssel: m hoch e mod n.", () => calcTip(R.m4.m, R.k4.e, R.k4.n)],
+  "s4.1": [() => "Bob entschlüsselt mit seinem privaten Schlüssel: c hoch d mod n.", () => calcTip(R.m4.c2, R.k4.d, R.k4.n)],
+  "s4.2": [() => "Eve rechnet genau wie Bob in b), aber mit e = " + R.k4.e + " statt mit d.", () => calcTip(R.m4.c2, R.k4.e, R.k4.n)],
+  "s5phi.0": [() => "Rechnen Sie zuerst p − 1 und q − 1 aus. Dann multiplizieren Sie die beiden Resultate. p und q stehen in Ihren Notizen.",
+              () => "φ(n) = (" + CH.p + " − 1) · (" + CH.q + " − 1) = " + (BigInt(CH.p) - 1n) + " · " + (BigInt(CH.q) - 1n) + ". Das Produkt rechnet der Rechner aus."],
+  "s5ib.0": [() => "Probieren Sie d = 1, 2, 3, … der Reihe nach: Bei welchem d ergibt " + R.i5.a + " · d mod " + R.i5.m + " den Rest 1?",
+             () => { const I = R.i5, c = Array.from({ length: I.a - 1 }, (_, k) => (k + 1) * I.m + 1); return "Gesucht ist ein Vielfaches von " + I.a + ", das bei mod " + I.m + " den Rest 1 hat. In Frage kommen " + c.join(", ") + ". Welche davon lässt sich durch " + I.a + " teilen?"; }],
+  "s5d.0": [() => "Gesucht ist das Inverse von e modulo φ(n). Beide Zahlen stehen in Ihren Notizen über der Maschine.",
+            () => "In die Maschine gehören: «Inverses von» e = " + CH.e + " und «modulo» φ(n) = " + CH.phi + "."],
+  "s5.0": [() => "Entschlüsseln Sie genau wie Bob: c hoch d mod n.",
+           () => "Im Rechner unter «Modulo» mit x<sup>y</sup> mod n: x = c, hoch y = d, mod n = n. Alle drei Zahlen stehen in Ihren Notizen, mit ⧉ lassen sie sich kopieren."],
+  "s6a.0": [() => "Rechnen Sie wie beim Entschlüsseln: Zahl hoch d mod n.", () => calcTip(R.m6.m, R.k4.d, R.k4.n)],
+  "s6a.1": [() => "Nehmen Sie das Resultat aus a) und rechnen Sie es mit e weiter, wie beim Verschlüsseln.", () => calcTip(R.m6.s, R.k4.e, R.k4.n)],
+  "s6c.0": [() => "Bob signiert den Fingerabdruck mit seinem privaten Schlüssel: H(m) hoch d mod n.", () => calcTip(R.s6.h, R.k4.d, R.k4.n)],
+  "s6c.1": [() => "Alice prüft mit Bobs öffentlichem Schlüssel: s hoch e mod n.", () => calcTip(R.s6.s, R.k4.e, R.k4.n)]
+};
 
 /* ---------- Eigene Zahlen für jede Person: einmal ausgelost, dann im Browser gespeichert ---------- */
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -1565,6 +1954,13 @@ function genKey(digits, e, md){
     return { p: String(p), q: String(q), n: String(n), e: String(e), c: String(modPow(m, E, n)), m: String(m) };
   }
 }
+function genM1(){
+  let x, m; do { m = ri(4, 9); x = ri(23, 68); } while (x % m === 0);
+  let h, a; do { h = ri(13, 22); a = ri(15, 40); } while ((h + a) % 24 === 0);
+  let b, e, n, v; do { b = ri(2, 5); e = ri(3, 6); n = ri(7, 12); v = b ** e; } while (v < 30 || v > 250 || v % n === 0);
+  return { x, m, h, a, b, e, n };
+}
+function genI5(){ const m = pick([7, 11, 13]); return { a: ri(2, m - 2), m }; }
 function genF2(){
   let a, b, p, q;
   do { a = ri(23, 97); } while (a % 10 === 0);
@@ -1617,6 +2013,14 @@ function genT6(){
 if (!S.R) S.R = {};
 const R = S.R;
 if (!R.f2) R.f2 = genF2();
+if (!R.m1) R.m1 = genM1();
+if (!R.i5) R.i5 = genI5();
+// Wer Schritt 3 schon vor dem Zwischenhalt gelöst hat, muss nicht zurück
+if (S.st["5.d"]) ["5.inv", "5.invA", "5.invm", "5.invB"].forEach(id => { S.st[id] = true; });
+// Wer Spiel B schon vor der Modulo-Übung gelöst hat, muss nicht zurück
+if (S.st["1.b"] && !S.st["1.mod"]) S.st["1.mod"] = true;
+// Wer die Übersicht schon offen hatte, bekommt die Bilanz davor gleich dazu
+if (S.st["7.all"]) S.st["7.xp"] = true;
 if (!R.k4 || !k4ok(R.k4)){ R.k4 = genK4(); delete R.m4; delete R.m6; delete R.s6; }
 if (!R.m4) R.m4 = genM4(R.k4);
 if (!R.m6) R.m6 = genM6(R.k4);
@@ -1627,8 +2031,15 @@ save();
 function setQ(id, ans, ok, hint){ const el = document.getElementById(id); el.dataset.answer = String(ans); el.dataset.ok = ok; if (hint) el.dataset.hint = hint; }
 function applyR(){
   const f = R.f2, k = R.k4, m = R.m4, m6 = R.m6, N = f.p * f.q;
-  const v = { f2a: f.a, f2b: f.b, f2n: N, f2p: f.p, f2q: f.q, k4e: k.e, k4n: k.n, k4d: k.d, m4a: m.m, c4b: m.c2, m6: m6.m, t6n: R.t6.n, s6h: R.s6.h, s6s: R.s6.s, s6h2: R.s6.h2, s6f: R.s6.f, s6z: R.s6.z };
-  document.querySelectorAll("[data-r]").forEach(el => { el.textContent = v[el.dataset.r]; });
+  const M = R.m1;
+  const I = R.i5, iv = (() => { for (let d = 1; d < I.m; d++) if (I.a * d % I.m === 1) return d; })();
+  const v = { i5a: I.a, i5m: I.m, i5m1: I.m - 1, m1x: M.x, m1m: M.m, m1h: M.h, m1a: M.a, m1b: M.b, m1e: M.e, m1n: M.n, f2a: f.a, f2b: f.b, f2n: N, f2p: f.p, f2q: f.q, k4e: k.e, k4n: k.n, k4d: k.d, m4a: m.m, c4b: m.c2, m6: m6.m, t6n: R.t6.n, s6h: R.s6.h, s6s: R.s6.s, s6h2: R.s6.h2, s6f: R.s6.f, s6z: R.s6.z };
+  document.querySelectorAll("[data-r]").forEach(el => { if (el.dataset.cp) el.innerHTML = esc(v[el.dataset.r]) + cpB(v[el.dataset.r], el.dataset.cp); else el.textContent = v[el.dataset.r]; });
+  setQ("q1ma", M.x % M.m, "Richtig: " + M.x + " = " + Math.floor(M.x / M.m) + " · " + M.m + " + " + (M.x % M.m) + ". Der Rest ist " + (M.x % M.m) + ".");
+  setQ("q1mb", (M.h + M.a) % 24, "Richtig: " + M.h + " + " + M.a + " = " + (M.h + M.a) + ", und " + (M.h + M.a) + " mod 24 = " + ((M.h + M.a) % 24) + ".", "Zählen Sie die Stunden dazu und rechnen Sie dann mod 24.");
+  const pv = M.b ** M.e;
+  setQ("q1md", pv % M.n, "Richtig: " + M.b + " hoch " + M.e + " = " + pv + " = " + Math.floor(pv / M.n) + " · " + M.n + " + " + (pv % M.n) + ".", "Rechnen Sie zuerst " + M.b + " hoch " + M.e + " aus. Dann teilen Sie durch " + M.n + " und behalten den Rest.");
+  setQ("q5ia", iv, "Richtig: " + I.a + " · " + iv + " = " + I.a * iv + ", und " + I.a * iv + " mod " + I.m + " = 1.", "Probieren Sie d = 1, 2, 3, … der Reihe nach: Bei welchem d ergibt " + I.a + " · d mod " + I.m + " den Rest 1?");
   setQ("q2a", f.a * f.b, "Richtig. Eine einzige Multiplikation, fertig.", "Rechnen Sie " + f.a + " · " + f.b + " nochmals nach.");
   setQ("q2b", f.p + "|" + f.q, "Richtig: " + N + " = " + f.p + " · " + f.q + ". Dafür mussten Sie suchen.");
   setQ("q4a", m.c, "Richtig: " + m.m + " hoch " + k.e + " mod " + k.n + " = " + m.c + ". Alice braucht dafür nur Bobs öffentlichen Schlüssel.");
@@ -1681,7 +2092,7 @@ document.querySelectorAll(".panel").forEach(panel => {
     const num = k + "." + (i + 1), title = el.dataset.title || "";
     const bar = document.createElement("div"); bar.className = "sbar";
     el.classList.add("t-" + type);
-    bar.innerHTML = '<span class="lamp" aria-hidden="true"></span><span class="sb-kind">' + KICON[type] + '<span class="kw">' + KIND[type] + ' </span>' + num + '</span><span class="sb-title">' + esc(title) + '</span><span class="sb-state" aria-live="polite"></span><span class="sb-det"></span><button type="button" class="sb-retry" aria-label="Diese Aufgabe nochmals lösen">↻<span> Nochmals</span></button>';
+    bar.innerHTML = '<span class="lamp" aria-hidden="true"></span><span class="sb-kind">' + KICON[type] + '<span class="kw">' + KIND[type] + ' </span>' + num + '</span><span class="sb-title">' + esc(title) + '</span><span class="sb-xp"></span><span class="sb-state" aria-live="polite"></span><span class="sb-det"></span><button type="button" class="sb-retry" aria-label="Diese Aufgabe nochmals lösen">↻<span> Nochmals</span></button>';
     el.append(bar, main);
     const st = { id: el.dataset.id, el, body, main, bar, k, i, num, list, title, type, cover: null, onOpen: null, detail: "", reset: null, retry: false };
     // Die Schleuse wandert als Abschluss ins Briefing davor
@@ -1708,6 +2119,7 @@ function setState(st){
   else s = { read: "bitte lesen", task: "aktiv", gate: "offen", show: "offen" }[st.type];
   st.bar.querySelector(".sb-state").textContent = s;
   st.bar.querySelector(".sb-det").textContent = isDone(st.id) && !st.retry && st.detail ? "· " + st.detail : "";
+  paintXP(st);
 }
 /* Nochmals: die Aufgabe wird zurückgesetzt, der Fortschritt bleibt */
 function retryStage(st, quiet){
@@ -1889,6 +2301,8 @@ function afterOpen(st, animate){
   if ((st.type === "gate" || st.type === "show") && !isDone(st.id)){
     S.st[st.id] = true; save(); markSolved(st, false);
     completeStation(st.k, animate && st.type === "gate");
+    const nx = st.list[st.i + 1];
+    if (st.type === "show" && nx) unlock(nx, animate);
   }
   if (st.onOpen) st.onOpen();
 }
@@ -1919,6 +2333,7 @@ function readDone(st){
   if (isDone(st.id)) return;
   markRead(st); unspot(); Snd.soft();
   stageDone(st.id, true);
+  XP.award("R." + st.id, XPR.read, st.body.querySelector(".ack"));
 }
 $("veil").addEventListener("click", unspot);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && spot) unspot(); });
@@ -2006,6 +2421,7 @@ document.addEventListener("click", e => { const x = e.target.closest("[data-goto
 /* ---------- Fragen: nacheinander, jede weckt die nächste ---------- */
 const groups = {}, groupDone = {};
 function onGroup(g, fn){ groupDone[g] = fn; }
+const nudge = q => q.tries >= 2 && !q.help.used ? " Ein Tipp hilft weiter." : "";
 document.querySelectorAll(".q[data-group]").forEach(el => {
   const g = el.dataset.group, list = groups[g] = groups[g] || [];
   const q = { el, group: g, idx: list.length, id: g + "." + list.length, solved: false, tries: 0, reveal: () => {} };
@@ -2013,30 +2429,36 @@ document.querySelectorAll(".q[data-group]").forEach(el => {
   if (q.idx > 0) el.classList.add("dormant");
   const ql = document.createElement("span"); ql.className = "qlamp"; ql.setAttribute("aria-hidden", "true"); el.prepend(ql);
   const fb = document.createElement("div"); fb.className = "fb"; fb.setAttribute("aria-live", "polite"); q.fb = fb;
+  const okTail = () => (el.dataset.ok || "").replace(/^(Richtig|Genau)[.:]\s*|^Geknackt!\s*/, "");
+  const base = () => { q.solved = false; q.tries = 0; el.classList.remove("solved"); if (q.idx > 0) el.classList.add("dormant"); fb.className = "fb"; fb.textContent = ""; q.help.reset(); };
   if (el.classList.contains("mc")){
-    const correct = Number(el.dataset.correct), opts = el.querySelectorAll(".opt");
+    const correct = Number(el.dataset.correct), opts = [...el.querySelectorAll(".opt")];
+    const wrongLeft = () => opts.filter((x, i) => i !== correct && !x.disabled);
     q.reveal = () => { opts[correct].classList.add("right"); opts.forEach(x => x.disabled = true); };
     q.mc = true;
-    q.reset = () => { q.solved = false; q.tries = 0; q.shown = false; el.classList.remove("solved"); if (q.idx > 0) el.classList.add("dormant"); fb.className = "fb"; fb.textContent = ""; opts.forEach(x => { x.disabled = false; x.classList.remove("right", "wrong"); }); };
+    q.reset = () => { base(); opts.forEach(x => { x.disabled = false; x.classList.remove("right", "wrong", "struck"); }); };
     opts.forEach((o, i) => o.addEventListener("click", () => {
       if (q.solved) return;
       if (i === correct) solveQ(q, true, el.dataset.ok || "Richtig.");
       else { q.tries++; o.classList.add("wrong"); o.disabled = true; setFb(fb, false, "Leider nicht. Versuchen Sie es nochmals."); }
     }));
     el.appendChild(fb);
+    // Tipp bei der Auswahl: eine falsche Antwort wird gestrichen, solange noch zwei falsche übrig sind
+    q.help = helper(el, { done: () => q.solved, can: () => wrongLeft().length >= 2,
+      tips: [() => { const w = wrongLeft(), x = w[Math.floor(Math.random() * w.length)]; x.disabled = true; x.classList.add("struck"); return "Eine falsche Antwort ist gestrichen."; }],
+      solve: () => solveQ(q, true, "Hier ist die Lösung. " + okTail()) });
     return;
   }
+  const tips = TIPS[q.id] || (el.dataset.hint ? [() => el.dataset.hint] : []);
   if (el.dataset.pair){
     const row = document.createElement("div"); row.className = "qrow";
     const mk = l => { const i = document.createElement("input"); i.className = "pi"; i.inputMode = "numeric"; i.autocomplete = "off"; i.placeholder = "Primzahl"; i.setAttribute("aria-label", l); return i; };
     const i1 = mk("Erste Primzahl"), i2 = mk("Zweite Primzahl"), x = document.createElement("span"); x.className = "x"; x.textContent = "·";
     const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Prüfen";
-    const sol = document.createElement("button"); sol.className = "btn ghost hidden"; sol.textContent = "Lösung zeigen";
-    row.append(i1, x, i2, btn, sol); el.append(row, fb);
+    row.append(i1, x, i2, btn); el.append(row, fb);
     q.answers = () => el.dataset.answer.split("|");
-    q.reveal = () => { const a = q.answers(); i1.value = a[0]; i2.value = a[1]; [i1, i2, btn].forEach(e => e.disabled = true); sol.classList.add("hidden"); };
-    q.reset = () => { q.solved = false; q.tries = 0; q.shown = false; el.classList.remove("solved"); if (q.idx > 0) el.classList.add("dormant"); fb.className = "fb"; fb.textContent = ""; [i1, i2, btn].forEach(e => { e.disabled = false; }); i1.value = ""; i2.value = ""; sol.classList.add("hidden"); };
-    const maxTries = Number(el.dataset.tries || 2);
+    q.reveal = () => { const a = q.answers(); i1.value = a[0]; i2.value = a[1]; [i1, i2, btn].forEach(e => e.disabled = true); };
+    q.reset = () => { base(); [i1, i2, btn].forEach(e => { e.disabled = false; }); i1.value = ""; i2.value = ""; };
     const check = () => {
       if (q.solved) return;
       const v1 = parse(i1.value), v2 = parse(i2.value);
@@ -2044,39 +2466,36 @@ document.querySelectorAll(".q[data-group]").forEach(el => {
       const a = q.answers(), s1 = v1.toString(), s2 = v2.toString();
       if (s1 !== s2 && a.includes(s1) && a.includes(s2)) { solveQ(q, true, el.dataset.ok || "Richtig."); return; }
       q.tries++;
-      setFb(fb, false, (a.includes(s1) || a.includes(s2)) ? "Eine Zahl stimmt, die andere noch nicht." : "Leider nicht. " + (el.dataset.hint || ""));
-      if (q.tries >= maxTries) sol.classList.remove("hidden");
+      setFb(fb, false, ((a.includes(s1) || a.includes(s2)) ? "Eine Zahl stimmt, die andere noch nicht." : "Leider nicht.") + nudge(q));
     };
     btn.addEventListener("click", check);
     [i1, i2].forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
-    sol.addEventListener("click", () => { q.shown = true; solveQ(q, true, "Lösung: " + q.answers().join(" · ") + ". " + (el.dataset.ok || "").replace(/^Richtig[.:]\s*/, "")); });
+    q.help = helper(el, { done: () => q.solved, tips, solve: () => solveQ(q, true, "Lösung: " + q.answers().join(" · ") + ". " + okTail()) });
     return;
   }
   const answers = el.dataset.answer ? el.dataset.answer.split("|") : [];
   const row = document.createElement("div"); row.className = "qrow";
   const inp = document.createElement("input"); inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.placeholder = "Ihre Antwort"; inp.setAttribute("aria-label", "Antwort");
   const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Prüfen";
-  const sol = document.createElement("button"); sol.className = "btn ghost hidden"; sol.textContent = "Lösung zeigen";
-  row.append(inp, btn, sol); el.append(row, fb);
+  row.append(inp, btn); el.append(row, fb);
   q.answers = () => el.dataset.answer ? el.dataset.answer.split("|") : answers;
-  q.reveal = () => { if (!parse(inp.value) || !q.answers().includes(parse(inp.value).toString())) inp.value = q.answers()[0]; inp.disabled = true; btn.disabled = true; sol.classList.add("hidden"); };
-  q.reset = () => { q.solved = false; q.tries = 0; q.shown = false; el.classList.remove("solved"); if (q.idx > 0) el.classList.add("dormant"); fb.className = "fb"; fb.textContent = ""; inp.value = ""; inp.disabled = false; btn.disabled = false; sol.classList.add("hidden"); };
-  const maxTries = Number(el.dataset.tries || 2);
+  q.reveal = () => { if (!parse(inp.value) || !q.answers().includes(parse(inp.value).toString())) inp.value = q.answers()[0]; inp.disabled = true; btn.disabled = true; };
+  q.reset = () => { base(); inp.value = ""; inp.disabled = false; btn.disabled = false; };
   const check = () => {
     if (q.solved) return;
     const v = parse(inp.value); if (v === null){ inp.focus(); return; }
     if (q.answers().includes(v.toString())) solveQ(q, true, el.dataset.ok || "Richtig.");
-    else { q.tries++; setFb(fb, false, "Leider nicht. " + (el.dataset.hint || "Rechnen Sie nochmals nach.")); if (q.tries >= maxTries) sol.classList.remove("hidden"); }
+    else { q.tries++; setFb(fb, false, "Leider nicht. Rechnen Sie nochmals nach." + nudge(q)); }
   };
   btn.addEventListener("click", check);
   inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-  sol.addEventListener("click", () => { q.shown = true; solveQ(q, true, "Lösung: " + q.answers().map(a => fmt(BigInt(a))).join(" oder ") + ". " + (el.dataset.ok || "").replace(/^Richtig[.:]\s*|^Geknackt!\s*/, "")); });
+  q.help = helper(el, { done: () => q.solved, tips, solve: () => solveQ(q, true, "Lösung: " + q.answers().map(a => fmt(BigInt(a))).join(" oder ") + ". " + okTail()) });
 });
 function solveQ(q, animate, msg){
   if (q.solved) return;
   q.solved = true; q.reveal(); q.el.classList.add("solved"); setFb(q.fb, true, msg);
   S.q[q.id] = true; save();
-  if (animate && !q.shown) XP.award(q.id, q.mc ? XPMC(q.tries) : XPQ(q.tries), q.fb);
+  if (animate){ const h = q.help; XP.award(q.id, h.auto ? XPR.solve : withTips(q.mc ? XPMC(q.tries) : XPQ(q.tries), h.used), q.fb, h.auto ? "gelöst" : tipTag(h.used)); }
   if (animate && !RM){ Snd.soft(); anim(q.el, [{ boxShadow: "0 0 0 0 rgba(77,255,143,0)" }, { boxShadow: "0 0 0 3px rgba(77,255,143,.35), 0 0 18px rgba(77,255,143,.3)", offset: .3 }, { boxShadow: "0 0 0 0 rgba(77,255,143,0)" }], { duration: 900, fill: "none" }); }
   const next = groups[q.group][q.idx + 1];
   if (next) wakeQ(next, animate);
@@ -2097,37 +2516,48 @@ function wakeQ(q, animate){
 
 /* ---------- Zuordnungslisten ---------- */
 function choiceList(cfg){
-  const state = cfg.rows.map(() => null); let checks = 0, finished = false;
+  const state = cfg.rows.map(() => null), given = cfg.rows.map(() => false); let checks = 0, finished = false;
   const els = cfg.rows.map((r, i) => {
     const el = document.createElement("div"); el.className = "sortrow" + (cfg.cls ? " " + cfg.cls : "");
     el.innerHTML = '<div class="what">' + r.html + '</div><div class="seg" role="group"><button type="button" aria-pressed="false">' + r.opts[0] + '</button><button type="button" aria-pressed="false">' + r.opts[1] + '</button></div>';
     const bs = el.querySelectorAll(".seg button");
-    bs.forEach((b, j) => b.addEventListener("click", () => { state[i] = j; bs.forEach((x, m) => x.setAttribute("aria-pressed", m === j ? "true" : "false")); el.classList.remove("wrongrow"); }));
+    bs.forEach((b, j) => b.addEventListener("click", () => { if (given[i]) return; state[i] = j; bs.forEach((x, m) => x.setAttribute("aria-pressed", m === j ? "true" : "false")); el.classList.remove("wrongrow"); }));
     cfg.list.appendChild(el); return el;
   });
+  // Tipp 2: ein Teil der Zeilen wird richtig eingestellt und gesperrt, falsch eingestellte zuerst
+  function giveRow(i){
+    given[i] = true; state[i] = cfg.rows[i].ans; els[i].classList.add("given");
+    els[i].querySelectorAll(".seg button").forEach((b, j) => { b.setAttribute("aria-pressed", j === cfg.rows[i].ans ? "true" : "false"); b.disabled = true; });
+  }
+  const help = helper(cfg.help, { done: () => finished,
+    tips: [() => cfg.tip, () => {
+      const open = cfg.rows.map((r, i) => i).filter(i => !given[i]);
+      const pick = shuffle(open.filter(i => state[i] !== cfg.rows[i].ans)).concat(shuffle(open.filter(i => state[i] === cfg.rows[i].ans))).slice(0, Math.max(1, Math.floor(cfg.rows.length / 2)));
+      pick.forEach(giveRow);
+      return (pick.length === 1 ? "Eine Zeile ist" : pick.length + " Zeilen sind") + " jetzt richtig eingestellt und gesperrt.";
+    }],
+    solve: () => { setFb(cfg.fb, true, cfg.solvedMsg); finish(true); XP.award(cfg.id, XPR.solve, cfg.fb, "gelöst"); } });
   function finish(animate){
     if (finished) return; finished = true;
-    els.forEach((el, i) => { el.classList.remove("wrongrow"); el.classList.add("rightrow"); el.querySelectorAll(".seg button").forEach((b, j) => { b.setAttribute("aria-pressed", j === cfg.rows[i].ans ? "true" : "false"); b.disabled = true; }); });
-    cfg.check.disabled = true; cfg.solve.classList.add("hidden");
+    els.forEach((el, i) => { el.classList.remove("wrongrow", "given"); el.classList.add("rightrow"); el.querySelectorAll(".seg button").forEach((b, j) => { b.setAttribute("aria-pressed", j === cfg.rows[i].ans ? "true" : "false"); b.disabled = true; }); });
+    cfg.check.disabled = true; help.off();
     cfg.onDone(animate);
   }
   cfg.check.addEventListener("click", () => {
     if (state.some(v => v === null)){ setFb(cfg.fb, false, cfg.incomplete); return; }
     // Bei nur zwei Möglichkeiten pro Zeile würde jede Markierung die Lösung verraten. Darum nur: stimmt alles oder nicht.
     const wrong = cfg.rows.filter((r, i) => state[i] !== r.ans).length;
-    if (!wrong){ setFb(cfg.fb, true, cfg.allRight); finish(true); if (cfg.id) XP.award(cfg.id, XPLIST(cfg.rows.length, checks), cfg.fb); }
+    if (!wrong){ setFb(cfg.fb, true, cfg.allRight); finish(true); XP.award(cfg.id, withTips(XPLIST(cfg.rows.length, checks), help.used), cfg.fb, tipTag(help.used)); }
     else {
       checks++;
-      setFb(cfg.fb, false, "Da stimmt noch nicht alles. " + cfg.wrongMsg + (checks >= 2 ? " Wenn Sie nicht weiterkommen, können Sie sich die Lösung zeigen lassen." : ""));
+      setFb(cfg.fb, false, "Da stimmt noch nicht alles." + (checks >= 2 && !help.used ? " Ein Tipp hilft weiter." : ""));
       if (!RM) anim(cfg.fb, [{ opacity: .15, transform: "translateX(-6px)" }, { opacity: 1, transform: "translateX(4px)", offset: .4 }, { opacity: 1, transform: "none" }], { duration: 380, fill: "none" });
-      if (checks >= 2) cfg.solve.classList.remove("hidden");
     }
   });
-  cfg.solve.addEventListener("click", () => { setFb(cfg.fb, true, cfg.solvedMsg); finish(true); });
   function reset(){
-    finished = false; checks = 0; state.fill(null);
-    els.forEach(el => { el.classList.remove("wrongrow", "rightrow"); el.querySelectorAll(".seg button").forEach(b => { b.setAttribute("aria-pressed", "false"); b.disabled = false; }); });
-    cfg.check.disabled = false; cfg.solve.classList.add("hidden"); cfg.fb.className = "fb"; cfg.fb.textContent = "";
+    finished = false; checks = 0; state.fill(null); given.fill(false);
+    els.forEach(el => { el.classList.remove("wrongrow", "rightrow", "given"); el.querySelectorAll(".seg button").forEach(b => { b.setAttribute("aria-pressed", "false"); b.disabled = false; }); });
+    cfg.check.disabled = false; cfg.fb.className = "fb"; cfg.fb.textContent = ""; help.reset();
   }
   return { finish, reset, els };
 }
@@ -2135,7 +2565,7 @@ function choiceList(cfg){
 
 /* ---------- Station 1: Ratespiele ---------- */
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const A = { x: rnd(5, 99), n: 0, solved: false }, B = { x: rnd(2, 99), n: 0, solved: false };
+const A = { x: rnd(5, 99), n: 0, solved: false, lo: 1, hi: 100 }, B = { x: rnd(2, 99), n: 0, solved: false };
 $("a-target").textContent = fmt(2n ** BigInt(A.x));
 $("b-target").textContent = String(modPow(2n, BigInt(B.x), 101n));
 function addLog(list, html, cls, txt){ const li = document.createElement("li"); li.innerHTML = "<span>" + html + "</span><span class=\"tag " + cls + "\">" + txt + "</span>"; list.prepend(li); }
@@ -2144,13 +2574,17 @@ function guessA(){
   const g = parse($("a-guess").value); if (g === null || g > 200n){ $("a-guess").focus(); return; }
   A.n++; $("a-count").textContent = A.n;
   const x = BigInt(A.x), html = "x = " + g + " → " + fmt(2n ** g);
-  if (g === x){ addLog($("a-log"), html, "hit", "Treffer!"); finishA(true); XP.award("1.a", A.n <= 7 ? 150 : Math.max(30, 150 - 20 * (A.n - 7)), $("a-log").firstElementChild.firstElementChild); return; }
-  if (g < x) addLog($("a-log"), html, "up", "zu klein ↑"); else addLog($("a-log"), html, "down", "zu gross ↓");
-  if (A.n >= 4) $("a-tip").classList.remove("hidden");
+  if (g === x){ addLog($("a-log"), html, "hit", "Treffer!"); finishA(true); XP.award("1.a", withTips(A.n <= 7 ? 150 : Math.max(30, 150 - 20 * (A.n - 7)), A.help.used), $("a-log").firstElementChild.firstElementChild, tipTag(A.help.used)); return; }
+  if (g < x){ A.lo = Math.max(A.lo, Number(g) + 1); addLog($("a-log"), html, "up", "zu klein ↑"); }
+  else { A.hi = Math.min(A.hi, Number(g) - 1); addLog($("a-log"), html, "down", "zu gross ↓"); }
   $("a-guess").select();
 }
 const triesTxt = n => n ? n + (n === 1 ? " Versuch" : " Versuche") : "";
-function finishA(animate){ STAGES["1.a"].detail = triesTxt(animate ? A.n : S.g.a); setState(STAGES["1.a"]); A.solved = true; $("a-go").disabled = true; $("a-guess").disabled = true; $("a-tip").classList.add("hidden"); if (animate){ S.g.a = A.n; save(); } stageDone("1.a", animate); }
+function finishA(animate){ STAGES["1.a"].detail = triesTxt(animate ? A.n : S.g.a); setState(STAGES["1.a"]); A.solved = true; $("a-go").disabled = true; $("a-guess").disabled = true; A.help.off(); if (animate){ S.g.a = A.n; save(); } stageDone("1.a", animate); }
+A.help = helper($("a-help"), { done: () => A.solved,
+  tips: [() => "Wählen Sie jeweils die Mitte des Bereichs, in dem x noch liegen kann. Dann halbiert jeder Hinweis die Möglichkeiten.",
+         () => "Nach Ihren bisherigen Versuchen liegt x zwischen " + A.lo + " und " + A.hi + ". Probieren Sie als Nächstes die Mitte, also x = " + Math.floor((A.lo + A.hi) / 2) + "."],
+  solve: () => { addLog($("a-log"), "Lösung: x = " + A.x, "hit", "aufgelöst"); finishA(true); XP.award("1.a", XPR.solve, $("a-log").firstElementChild.firstElementChild, "gelöst"); } });
 function guessB(){
   if (B.solved) return;
   const g = parse($("b-guess").value); if (g === null || g > 1000n){ $("b-guess").focus(); return; }
@@ -2179,6 +2613,42 @@ $("b-guess").addEventListener("keydown", e => { if (e.key === "Enter") guessB();
 STAGES["1.a"].onOpen = () => $("a-guess").focus({ preventScroll: true });
 STAGES["1.b"].onOpen = () => $("b-guess").focus({ preventScroll: true });
 onGroup("s1r", a => stageDone("1.r", a));
+onGroup("s1m", a => stageDone("1.mod", a));
+// Tabelle «mod m» (m = 2 bis 10): immer 4 Reihen, jede Zahl in der Spalte ihres Rests
+let modM = 5, modCol = -1;
+const modG = $("modgrid"), modTip = $("modtip");
+for (let m = 2; m <= 10; m++){
+  const bt = document.createElement("button"); bt.type = "button"; bt.textContent = m; bt.dataset.m = m; bt.setAttribute("aria-label", "mod " + m);
+  bt.addEventListener("click", () => { modM = m; drawMod(); Snd.click(); });
+  $("modpick").appendChild(bt);
+}
+function drawMod(){
+  const m = modM, rs = [...Array(m).keys()];
+  modG.style.setProperty("--m", m);
+  modG.setAttribute("aria-label", "Die Zahlen 0 bis " + (4 * m - 1) + ", geordnet nach ihrem Rest bei mod " + m);
+  modG.innerHTML = '<span class="ml">Rest</span>' + rs.map(r => '<span class="mh" data-c="' + r + '">' + r + "</span>").join("")
+    + [0, 1, 2, 3].map(row => '<span class="ml"></span>' + rs.map(r => { const v = row * m + r; return '<span data-c="' + r + '"' + (m === 5 && v === 17 ? ' class="hit"' : "") + ">" + v + "</span>"; }).join("")).join("");
+  $("modcap").textContent = "Tabelle für mod " + m;
+  $("modpick").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === m ? "true" : "false"));
+  modCol = -1; modTip.hidden = true;
+}
+function showCol(c){
+  modCol = c;
+  modG.querySelectorAll("[data-c]").forEach(el => el.classList.toggle("col", +el.dataset.c === c));
+  if (c < 0){ modTip.hidden = true; return; }
+  const m = modM, ex = c + 2 * m;
+  modTip.innerHTML = "Teilt man eine dieser Zahlen durch " + m + ", bleibt immer " + c + " übrig. Sie alle haben bei mod " + m + " <b>den Rest " + c + "</b>, zum Beispiel " + ex + " mod " + m + " = " + c + ".";
+  modTip.hidden = false;
+  const box = modG.parentElement.getBoundingClientRect(), hd = modG.querySelector('.mh[data-c="' + c + '"]').getBoundingClientRect();
+  const w = modTip.offsetWidth, x = Math.max(0, Math.min(box.width - w, hd.left + hd.width / 2 - box.left - w / 2));
+  modTip.style.left = x + "px";
+  modTip.style.top = (modG.getBoundingClientRect().bottom - box.top + 8) + "px";
+}
+modG.addEventListener("pointerover", e => { if (e.pointerType === "touch") return; const t = e.target.closest("[data-c]"); if (t && +t.dataset.c !== modCol) showCol(+t.dataset.c); });
+modG.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") showCol(-1); });
+modG.addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (t) showCol(+t.dataset.c === modCol ? -1 : +t.dataset.c); });
+document.addEventListener("click", e => { if (modCol >= 0 && !modG.contains(e.target)) showCol(-1); });
+drawMod();
 
 /* ---------- Station 2: Richtungen und Teilen ---------- */
 const DIRS = [
@@ -2187,9 +2657,9 @@ const DIRS = [
   { html: "<strong>Potenzieren mit Rest</strong> <small>mit sehr grossen Zahlen</small>", opts: ["Aus x das Resultat 2<sup>x</sup> mod n ausrechnen", "Aus dem Resultat x finden"], ans: 0 },
   { html: "<strong>Multiplizieren</strong>", opts: ["2773 in zwei Primzahlen zerlegen", "47 · 59 ausrechnen"], ans: 1 }
 ];
-const dirList = choiceList({ list: $("dirlist"), rows: DIRS, cls: "dirrow", check: $("dir-check"), solve: $("dir-solve"), fb: $("dir-fb"),
+const dirList = choiceList({ list: $("dirlist"), rows: DIRS, cls: "dirrow", check: $("dir-check"), help: $("dir-help"), fb: $("dir-fb"),
   incomplete: "Bitte zuerst bei allen Paaren eine Richtung wählen.", allRight: "Alles richtig!", solvedMsg: "Hier ist die Lösung.",
-  wrongMsg: "Überlegen Sie bei jedem Paar nochmals, welche Richtung wirklich leicht geht.", id: "2.dir",
+  tip: "Fragen Sie sich bei jedem Paar: Welche Richtung schafft man in einem einzigen Schritt? Und wo müsste man suchen oder ausprobieren?", id: "2.dir",
   onDone: a => stageDone("2.dir", a) });
 let dvN = 0;
 // Primzahl-Knöpfe: Klick zeigt die Division. Ob sie aufgeht, muss man selbst sehen.
@@ -2233,13 +2703,27 @@ function txRun(again){
   const cut = bb.indexOf(0, 2), out = new TextDecoder().decode(new Uint8Array(bb.slice(cut + 1)));
   $("tx-out").textContent = "«" + out + "»" + (out === txt ? "  ✓" : "");
   txLast = { t: txt };
-  const pipe = $("tx-pipe");
-  pipe.classList.remove("hidden");
-  if (!RM) anim(again ? $("tx-c") : pipe, [{ opacity: .2 }, { opacity: 1 }], { duration: 500, fill: "none" });
+  $("tx-pipe").classList.remove("hidden");
+  // Neuer Text: Schritt für Schritt. «Nochmals»: alles bleibt offen, nur c blinkt.
+  if (again){ txShow(5, false); if (!RM) anim($("tx-c"), [{ opacity: .2 }, { opacity: 1 }], { duration: 500, fill: "none" }); }
+  else txShow(1, true);
   Snd.soft();
-  const a = STAGES["4.text"].body.querySelector(".ack");
-  if (a.classList.contains("hidden") && !isDone("4.text")){ a.classList.remove("hidden"); }
 }
+let txStep = 0;
+function txShow(k, animate){
+  txStep = k;
+  document.querySelectorAll("#tx-pipe .pp").forEach(el => el.classList.toggle("later", +el.dataset.step > k));
+  $("tx-stepl").textContent = "Schritt " + k + " von 5";
+  $("tx-nav").classList.toggle("hidden", k >= 5);
+  $("tx-againrow").classList.toggle("hidden", k < 5);
+  const el = document.querySelector('#tx-pipe .pp[data-step="' + k + '"]');
+  if (animate && !RM){
+    anim(el, [{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "ease-out", fill: "none" });
+    setTimeout(() => { const t = k < 5 ? $("tx-nav") : $("tx-againrow"), r = t.getBoundingClientRect(); if (r.bottom > innerHeight - 20) t.scrollIntoView({ behavior: "smooth", block: "end" }); }, 60);
+  }
+  if (k === 5){ const a = STAGES["4.text"].body.querySelector(".ack"); if (a.classList.contains("hidden") && !isDone("4.text")) a.classList.remove("hidden"); }
+}
+$("tx-next").addEventListener("click", () => { if (txStep < 5){ txShow(txStep + 1, true); Snd.click(); } });
 $("tx-go").addEventListener("click", () => txRun(false));
 $("tx-in").addEventListener("keydown", e => { if (e.key === "Enter") txRun(false); });
 $("tx-again").addEventListener("click", () => txRun(true));
@@ -2249,9 +2733,9 @@ onGroup("s2f", a => stageDone("2.f", a));
 /* ---------- Station 3: Was darf Eve sehen? ---------- */
 const SORT = [["p = 5","erste Primzahl",1],["q = 11","zweite Primzahl",1],["n = 55","n = p · q",0],["e = 7","zum Verschlüsseln",0],["d = 23","zum Entschlüsseln",1],["m = 14","Nachricht",1],["c = 9","verschlüsselte Nachricht",0]];
 const sortList = choiceList({ list: $("sort"), rows: SORT.map(([w, d, a]) => ({ html: "<b>" + w + "</b><small>" + d + "</small>", opts: ["Eve darf es sehen", "geheim"], ans: a })),
-  check: $("sort-check"), solve: $("sort-solve"), fb: $("sort-fb"),
+  check: $("sort-check"), help: $("sort-help"), fb: $("sort-fb"),
   incomplete: "Bitte zuerst alle Zahlen zuordnen.", allRight: "Alles richtig!", solvedMsg: "Hier ist die Lösung.",
-  wrongMsg: "Fragen Sie sich bei jeder Zahl: Was könnte Eve damit anfangen?", id: "3.sort",
+  tip: "Fragen Sie sich bei jeder Zahl: Was könnte Eve damit anfangen? Was im öffentlichen Schlüssel steht oder übers Internet geht, sieht sie sowieso.", id: "3.sort",
   onDone: a => { stageDone("3.sort", a); flowShade(); } });
 
 /* ---------- Station 4 ---------- */
@@ -2265,7 +2749,7 @@ function pickCH(){
   const phi = (BigInt(CH.p) - 1n) * (BigInt(CH.q) - 1n);
   CH.phi = phi.toString(); CH.d = modInv(BigInt(CH.e), phi).toString();
   if (S.eve.n !== CH.n) S.eve = { n: CH.n };
-  document.querySelectorAll("[data-ch]").forEach(el => { el.textContent = CH[el.dataset.ch]; });
+  document.querySelectorAll("[data-ch]").forEach(el => { const v = CH[el.dataset.ch]; el.innerHTML = esc(v) + (el.closest(".icgrid") ? cpB(v, el.dataset.ch) : ""); });
   document.querySelector('[data-group="s5phi"]').dataset.answer = CH.phi;
   document.querySelector('[data-group="s5d"]').dataset.answer = CH.d;
   $("ch-q").dataset.answer = CH.m;
@@ -2277,7 +2761,7 @@ function renderNotes(){
   if (S.eve.pq) k.push(["p", CH.p], ["q", CH.q]);
   if (S.eve.phi) k.push(["φ(n)", CH.phi]);
   if (S.eve.d) k.push(["d", CH.d]);
-  const html = k.map(([a, v]) => "<span>" + a + " = <b>" + v + "</b></span>").join("");
+  const html = k.map(([a, v]) => "<span>" + a + " = <b>" + v + "</b>" + cpB(v, a) + "</span>").join("");
   document.querySelectorAll(".evenotes").forEach(el => { el.innerHTML = html; });
 }
 KEYSPEC.forEach((set, i) => {
@@ -2297,6 +2781,8 @@ pickCH();
 onGroup("s5phi", a => { S.eve.phi = true; save(); renderNotes(); stageDone("5.phi", a); });
 onGroup("s5d", a => { S.eve.d = true; save(); renderNotes(); stageDone("5.d", a); });
 onGroup("s5", a => stageDone("5.dec", a));
+onGroup("s5ia", a => stageDone("5.invA", a));
+onGroup("s5ib", a => stageDone("5.invB", a));
 
 const workerSrc = `
 function isqrt(n){ if(n<2n) return n; const f=Number(n); let x=isFinite(f)?BigInt(Math.floor(Math.sqrt(f)))+1n:(1n<<BigInt(Math.ceil(n.toString(2).length/2))); while(true){ const y=(x+n/x)>>1n; if(y>=x){ while(x*x>n) x--; while((x+1n)*(x+1n)<=n) x++; return x;} x=y; } }
@@ -2343,7 +2829,7 @@ function updateEstimate(tried, sec){
 function showFactor(n, p, q){
   const box = $("f-result");
   box.innerHTML = '<div class="lbl">Gefunden!</div><div class="big">' + fmt(n) + ' = ' + fmt(p) + ' · ' + fmt(q) + '</div>' +
-    (n === CHn ? '<div class="formula">p = ' + p + ', q = ' + q + '</div>' : '<div class="warn" style="margin-top:6px">Zerlegt, aber ist das die richtige Zahl? Eve braucht die zwei Primzahlen, deren Produkt im öffentlichen Schlüssel steht.</div>');
+    (n === CHn ? '<div class="formula">p = ' + p + cpB(p, "p") + '<span style="margin-left:18px">q = ' + q + '</span>' + cpB(q, "q") + '</div>' : '<div class="warn" style="margin-top:6px">Zerlegt, aber ist das die richtige Zahl? Eve braucht die zwei Primzahlen, deren Produkt im öffentlichen Schlüssel steht.</div>');
   box.classList.remove("hidden");
 }
 function startF(){
@@ -2357,7 +2843,7 @@ function startF(){
   fStart = performance.now();
   $("f-start").disabled = true; $("f-stop").disabled = false; $("tubes").classList.add("on");
   fTimer = setInterval(() => { const s = (performance.now() - fStart) / 1000, ts = s < 60 ? s.toFixed(1) + " s" : human(s); $("f-time").textContent = ts; if (isBigRun()) $("big-time").textContent = ts; updateEstimate(fLastTried, s); }, 200);
-  if (isBigRun() && !STAGES["5.big"].el.classList.contains("locked") && (!isDone("5.big") || STAGES["5.big"].retry)){ clearTimeout(bigTimer); bigTimer = setTimeout(() => stageDone("5.big", true), 7000); }
+  if (isBigRun() && !STAGES["5.big"].el.classList.contains("locked") && (!isDone("5.big") || STAGES["5.big"].retry)){ clearTimeout(bigTimer); bigTimer = setTimeout(() => { stageDone("5.big", true); XP.award("5.big", 50, $("big-go").parentElement); }, 7000); }
   worker.onmessage = ev => {
     const d = ev.data, tried = Number(d.tried); fLastTried = tried;
     $("f-tried").textContent = fmt(BigInt(d.tried)); if (isBigRun()) $("big-tried").textContent = fmt(BigInt(d.tried));
@@ -2367,7 +2853,7 @@ function startF(){
     $("f-est").classList.add("hidden"); $("f-bar").style.width = "100%"; $("f-pct").textContent = "fertig";
     if (s >= 0.3) $("f-rate").textContent = fmt(BigInt(Math.round(tried / s))) + " / s";
     if (d.f === null){ $("f-result").innerHTML = '<div class="lbl">Ergebnis</div><div class="big">' + fmt(fN) + ' ist eine Primzahl</div>' + (isBigRun() ? '' : '<div class="warn" style="margin-top:6px">Eine Primzahl lässt sich nicht zerlegen. Welche Zahl besteht aus p und q?</div>'); $("f-result").classList.remove("hidden"); }
-    else { const p = BigInt(d.f); showFactor(fN, p, fN / p); if (fN === CHn){ S.eve.pq = true; save(); renderNotes(); stageDone("5.s1", true); XP.award("5.s1", 100, $("f-result")); } }
+    else { const p = BigInt(d.f); showFactor(fN, p, fN / p); if (fN === CHn){ S.eve.pq = true; save(); renderNotes(); stageDone("5.s1", true); XP.award("5.s1", withTips(100, s1Help.used), $("f-result"), tipTag(s1Help.used)); s1Help.off(); } }
     cleanupF();
   };
   worker.postMessage(n.toString());
@@ -2377,6 +2863,10 @@ function stopF(){ if (worker){ cleanupF(); $("f-pct").textContent += " (gestoppt
 $("f-start").addEventListener("click", startF);
 $("f-stop").addEventListener("click", stopF);
 $("f-n").addEventListener("input", () => { if (!worker) resetF(); });
+const s1Help = helper($("s1-help"), { done: () => isDone("5.s1") && !STAGES["5.s1"].retry,
+  tips: [() => "Eve braucht die beiden Primzahlen p und q. Welche der abgefangenen Zahlen ist ihr Produkt?",
+         () => "Kopieren Sie n mit ⧉ aus dem Kasten «Abgefangen» in das Feld der Maschine und klicken Sie auf «Faktorisieren starten»."],
+  solve: () => { stopF(); resetF(); $("f-n").value = CH.n; fN = CHn; showFactor(CHn, BigInt(CH.p), BigInt(CH.q)); S.eve.pq = true; save(); renderNotes(); stageDone("5.s1", true); XP.award("5.s1", XPR.solve, $("f-result"), "gelöst"); s1Help.off(); } });
 $("big-go").addEventListener("click", () => { stopF(); $("f-n").value = BIG; resetF(); $("big-tried").textContent = "0"; $("big-time").textContent = "0 s"; $("big-est").classList.add("hidden"); startF(); });
 
 /* Inverse-Maschine (erweiterter euklidischer Algorithmus) */
@@ -2386,7 +2876,7 @@ function runInv(){
   if (a === null || m === null || m < 2n){ box.innerHTML = '<span class="warn">Bitte zwei ganze Zahlen eingeben, modulo mindestens 2.</span>'; return; }
   const [g] = egcd(a % m, m), d = modInv(a, m);
   if (d === null){ box.innerHTML = '<div class="lbl">Kein Inverses</div><div class="formula">' + esc(fmt(a)) + ' und ' + esc(fmt(m)) + ' haben den gemeinsamen Teiler ' + esc(fmt(g < 0n ? -g : g)) + '. Dann gibt es kein Inverses. Stimmen die Eingaben?</div>'; return; }
-  box.innerHTML = '<div class="lbl">Inverses von ' + esc(fmt(a)) + ' modulo ' + esc(fmt(m)) + '</div><div class="big">' + esc(fmt(d)) + '</div><div class="formula">Probe: ' + esc(fmt(a)) + ' · ' + esc(fmt(d)) + ' mod ' + esc(fmt(m)) + ' = 1</div>';
+  box.innerHTML = '<div class="lbl">Inverses von ' + esc(fmt(a)) + ' modulo ' + esc(fmt(m)) + '</div><div class="big">' + esc(fmt(d)) + cpB(d, "Inverses") + '</div><div class="formula">Probe: ' + esc(fmt(a)) + ' · ' + esc(fmt(d)) + ' mod ' + esc(fmt(m)) + ' = 1</div>';
   if (!RM) anim(box, [{ filter: "brightness(2)" }, { filter: "none" }], { duration: 500, fill: "none" });
   Snd.beep(1320);
 }
@@ -2397,10 +2887,10 @@ $("iv-go").addEventListener("click", runInv);
 onGroup("s6a", a => stageDone("6.a", a));
 onGroup("s6c", a => stageDone("6.check", a));
 const FAKES = T6.map(([m, t], i) => [m, t, R.t6.sigs[i], R.t6.fake.includes(i) ? 1 : 0]);
-const fakeList = choiceList({ list: $("fakes"), rows: FAKES.map(([m, t, s, a]) => ({ html: '<b>' + m + '</b> <small>«' + esc(t) + '»</small><br><span class="formula">Signatur: ' + s + '</span>', opts: ["echt", "gefälscht"], ans: a })),
-  check: $("fake-check"), solve: $("fake-solve"), fb: $("fake-fb"),
+const fakeList = choiceList({ list: $("fakes"), rows: FAKES.map(([m, t, s, a]) => ({ html: '<b>' + m + '</b> <small>«' + esc(t) + '»</small><br><span class="formula">Signatur: ' + s + cpB(s, "Signatur") + '</span>', opts: ["echt", "gefälscht"], ans: a })),
+  check: $("fake-check"), help: $("fake-help"), fb: $("fake-fb"),
   incomplete: "Bitte zuerst alle vier Mitteilungen beurteilen.", allRight: "Alle Fälschungen entlarvt!", solvedMsg: "Hier ist die Lösung: " + FAKES.filter(f => f[3]).map(f => f[0]).join(" und ") + " sind gefälscht.",
-  wrongMsg: "Prüfen Sie jede Signatur mit dem Rechner.", id: "6.b",
+  tip: "Rechnen Sie jede Signatur mit dem öffentlichen Schlüssel: Signatur hoch 17 mod n. Bei einer echten Signatur kommt genau die Zahl vorne heraus.", id: "6.b",
   onDone: a => stageDone("6.b", a) });
 
 /* ---------- Ablauf zum Durchklicken: aktueller Schritt hell, frühere gedimmt ---------- */
@@ -2442,7 +2932,7 @@ function sequence(root, caps, onEnd){
 }
 const FLOW = [
   { at: "bob", t: "<strong>Bob</strong> wählt geheim zwei Primzahlen, p = 5 und q = 11, und berechnet n = p · q = 55." },
-  { at: "bob pub eve", t: "Bob wählt e = 7 und berechnet dazu seinen privaten Schlüssel d = 23. Das geht schnell, aber nur mit p und q<button type='button' class='ib' data-info='d' aria-label='Wie findet Bob d?'>i</button>. Den <strong>öffentlichen Schlüssel (e, n)</strong> sehen alle, auch Eve. d behält Bob für sich." },
+  { at: "bob pub eve", t: "Bob wählt eine Zahl e, hier e = 7. Zu diesem e gehört genau ein passender privater Schlüssel d, hier d = 23: «Hoch d» macht «hoch e» wieder rückgängig. Ausrechnen kann d nur, wer p und q kennt<button type='button' class='ib' data-info='d' aria-label='Wie findet Bob d?'>i</button>. Wie das geht und welche e erlaubt sind, schauen wir in Station 5 genauer an. Den <strong>öffentlichen Schlüssel (e, n)</strong> sehen alle, auch Eve. d behält Bob für sich." },
   { at: "alice", t: "<strong>Alice</strong> will Bob die Nachricht m = 14 schicken. Sie nimmt Bobs öffentlichen Schlüssel und rechnet c = m<sup>e</sup> mod n = 14<sup>7</sup> mod 55 = 9." },
   { at: "net eve", t: "Alice schickt c = 9 übers Internet. <strong>Eve</strong> hört mit und sieht die 9. Die 14 sieht sie nicht." },
   { at: "bob", t: "Bob entschlüsselt mit seinem privaten Schlüssel: m = c<sup>d</sup> mod n = 9<sup>23</sup> mod 55 = 14. Er hat die Nachricht." },
@@ -2666,6 +3156,11 @@ async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; } catch(e) {}
   try { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch(e){ return false; }
 }
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".cp[data-val]"); if (!b) return;
+  e.preventDefault();
+  if (await copyText(b.dataset.val)){ b.classList.add("ok"); b.textContent = "✓"; Snd.beep(1760); setTimeout(() => { b.classList.remove("ok"); b.textContent = "⧉"; }, 1200); }
+});
 calcEl.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   const v = $(b.dataset.copy).dataset.copy; if (!v) return;
   if (await copyText(v)){ b.classList.add("ok"); b.textContent = "✓"; Snd.beep(1760); setTimeout(() => { b.classList.remove("ok"); b.textContent = "⧉"; }, 1200); }
@@ -2673,15 +3168,18 @@ calcEl.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", 
 
 /* ---------- Nochmals probieren: was jede Aufgabe zurücksetzt ---------- */
 const resetGroup = g => (groups[g] || []).forEach(q => q.reset());
-STAGES["1.a"].reset = () => { A.x = rnd(5, 99); A.n = 0; A.solved = false; $("a-target").textContent = fmt(2n ** BigInt(A.x)); $("a-count").textContent = "0"; $("a-log").innerHTML = ""; $("a-guess").value = ""; $("a-guess").disabled = false; $("a-go").disabled = false; $("a-tip").classList.add("hidden"); $("a-guess").focus({ preventScroll: true }); };
+STAGES["1.a"].reset = () => { A.x = rnd(5, 99); A.n = 0; A.solved = false; $("a-target").textContent = fmt(2n ** BigInt(A.x)); $("a-count").textContent = "0"; $("a-log").innerHTML = ""; $("a-guess").value = ""; $("a-guess").disabled = false; $("a-go").disabled = false; A.lo = 1; A.hi = 100; A.help.reset(); $("a-guess").focus({ preventScroll: true }); };
 STAGES["1.b"].reset = () => { B.x = rnd(2, 99); B.n = 0; B.solved = false; $("b-target").textContent = String(modPow(2n, BigInt(B.x), 101n)); $("b-count").textContent = "0"; $("b-log").innerHTML = ""; $("b-guess").value = ""; $("b-guess").disabled = false; $("b-go").disabled = false; $("b-giveup").classList.add("hidden"); $("b-note").classList.add("hidden"); $("b-giveup-hint").classList.remove("hidden"); $("b-guess").focus({ preventScroll: true }); };
 STAGES["1.r"].reset = () => resetGroup("s1r");
 STAGES["2.dir"].reset = () => dirList.reset();
+STAGES["1.mod"].reset = () => { R.m1 = genM1(); save(); applyR(); resetGroup("s1m"); };
 STAGES["2.f"].reset = () => { R.f2 = genF2(); save(); applyR(); resetGroup("s2f"); dvN = 0; $("dv-count").textContent = "0"; $("dv-log").innerHTML = ""; $("dv-btns").querySelectorAll("button").forEach(b => b.classList.remove("used")); };
 STAGES["3.sort"].reset = () => { sortList.reset(); flowReview = false; flowShade(); };
 STAGES["4.tasks"].reset = () => { R.m4 = genM4(R.k4); save(); applyR(); resetGroup("s4"); };
-STAGES["5.s1"].reset = () => { stopF(); $("f-n").value = ""; resetF(); };
+STAGES["5.s1"].reset = () => { stopF(); $("f-n").value = ""; resetF(); s1Help.reset(); };
 STAGES["5.phi"].reset = () => resetGroup("s5phi");
+STAGES["5.invA"].reset = () => resetGroup("s5ia");
+STAGES["5.invB"].reset = () => { R.i5 = genI5(); save(); applyR(); resetGroup("s5ib"); };
 STAGES["5.d"].reset = () => { resetGroup("s5d"); $("iv-a").value = ""; $("iv-m").value = ""; $("iv-out").classList.add("hidden"); };
 STAGES["5.dec"].reset = () => resetGroup("s5");
 STAGES["5.big"].reset = () => { stopF(); clearTimeout(bigTimer); $("big-tried").textContent = "0"; $("big-time").textContent = "0 s"; $("big-est").classList.add("hidden"); };
@@ -2698,7 +3196,190 @@ $("reset").addEventListener("click", () => {
   location.reload();
 });
 
+/* ---------- Punkte: was jede Stufe höchstens bringt ---------- */
+function regXP(id, st, max, min, goal){ XPI[id] = { st, max, min: min === undefined ? XPR.solve : min, goal: goal === undefined ? max : goal }; }
+document.querySelectorAll(".q[data-group]").forEach(el => regXP(el._q.id, el.closest(".stage").dataset.id, 100));
+regXP("1.a", "1.a", 150); regXP("1.b", "1.b", 350, 100, 100);   // Spiel B: «Auflösen» gibt immer 100, der Glückstreffer ist Bonus
+regXP("2.dir", "2.dir", XPLIST(DIRS.length, 0)); regXP("3.sort", "3.sort", XPLIST(SORT.length, 0)); regXP("6.b", "6.b", XPLIST(FAKES.length, 0));
+regXP("5.s1", "5.s1", 100); regXP("5.big", "5.big", 50, 50);
+Object.values(STAGES).forEach(st => { if (st.type === "read") regXP("R." + st.id, st.id, XPR.read, XPR.read); });
+const stageItems = id => Object.keys(XPI).filter(k => XPI[k].st === id);
+// Sicherheitsnetz: Wer alles lösen lässt, darf nie unter 0 fallen
+(() => { let bal = 0; for (let k = 1; k <= N_ST; k++) for (const st of PANELS[k].list){ stageItems(st.id).forEach(id => { bal += XPI[id].min; }); if (bal < 0) console.warn("XP: Abzüge bei " + st.id + " nicht gedeckt", bal); } })();
+function paintXP(st){
+  const el = st.bar.querySelector(".sb-xp"), ids = stageItems(st.id);
+  el.hidden = !ids.length; if (!ids.length) return;
+  const max = ids.reduce((a, k) => a + XPI[k].max, 0);
+  if (st.type === "read"){ el.textContent = "+" + max + " XP"; el.title = "Fürs Lesen gibt es " + max + " XP"; return; }
+  if (isDone(st.id) && ids.some(XP.has)){ const got = ids.reduce((a, k) => a + (S.xp.got[k] || 0), 0); el.textContent = sgn(got) + "/" + max + " XP"; el.title = sgn(got) + " von höchstens " + max + " XP"; }
+  else { el.textContent = "max. " + max + " XP"; el.title = "Höchstens " + max + " XP möglich"; }
+}
+function xpChanged(id){ const it = XPI[id]; if (it && STAGES[it.st]) paintXP(STAGES[it.st]); renderWrap(); checkRank(); }
+/* ---------- Stufen: je länger der Schlüssel, desto besser ---------- */
+const TIERS = [
+  { id: "d", name: "Diamant", key: "Schlüssel RSA-4096", big: "4096", sub: "BIT", word: "Hervorragend", min: 90, c: ["#f2fdff", "#8fe6ff", "#2a8fb5"], g: "rgba(127,227,255,.3)",
+    msg: "Fast alle Punkte geholt! Ihr Schlüssel ist doppelt so lang wie der heutige Standard. Daran beisst sich Eve garantiert die Zähne aus." },
+  { id: "g", name: "Gold", key: "Schlüssel RSA-2048", big: "2048", sub: "BIT", word: "Sehr gut", min: 75, c: ["#fff3cc", "#ffc861", "#9c6a14"], g: "rgba(255,200,97,.3)",
+    msg: "Ein starkes Resultat! 2048 Bit sind der heutige Standard. So lange Schlüssel sichern zum Beispiel viele HTTPS-Verbindungen." },
+  { id: "s", name: "Silber", key: "Schlüssel RSA-1024", big: "1024", sub: "BIT", word: "Gut", min: 60, c: ["#f6f9fb", "#bccad2", "#5f6d77"], g: "rgba(200,215,225,.24)",
+    msg: "Gut gemacht! 1024 Bit waren lange der Standard. Mit ein paar Punkten mehr wird Ihr Schlüssel noch länger." },
+  { id: "b", name: "Bronze", key: "Schlüssel RSA-512", big: "512", sub: "BIT", word: "Solide", min: 40, c: ["#ffdcbf", "#dc8f55", "#7a3f17"], g: "rgba(220,143,85,.26)",
+    msg: "Solide Arbeit, Sie haben alle Stationen gemeistert! 512 Bit reichten in den 1990er-Jahren. Mit «Nochmals» holen Sie sich die Punkte für einen längeren Schlüssel." },
+  { id: "r", name: "Schlüsselrohling", key: "Übungsschlüssel n = 55", big: "n=55", sub: "ÜBUNG", word: "Nochmals üben lohnt sich", min: 0, c: ["#d5dee4", "#8796a0", "#3f4a53"], g: "rgba(150,170,185,.2)",
+    msg: "Sie haben alle Stationen durchgearbeitet, das ist schon viel! Ihr Schlüssel ist aber noch so kurz wie unser Beispiel n = 55. Nochmals üben lohnt sich: Jede wiederholte Aufgabe macht ihn länger." }
+];
+const isTaskXP = id => !id.startsWith("R.");
+const gotOf = ids => ids.reduce((a, id) => a + (S.xp.got[id] || 0), 0);
+const needFor = (t, goal) => Math.floor((t.min * goal + 99) / 100);
+function rankInfo(){
+  let got = 0, goal = 0, max = 0;
+  Object.keys(XPI).forEach(id => { if (!isTaskXP(id)) return; got += S.xp.got[id] || 0; goal += XPI[id].goal; max += XPI[id].max; });
+  const ti = TIERS.findIndex(t => got * 100 >= t.min * goal);
+  return { got, goal, max, ti, t: TIERS[ti], pct: goal ? Math.max(0, Math.min(100, Math.floor(got * 100 / goal))) : 0 };
+}
+const tierVars = t => "--m1:" + t.c[0] + ";--m2:" + t.c[1] + ";--m3:" + t.c[2] + ";--mg:" + t.g;
+let bgN = 0;
+function badgeSVG(t, small){
+  const u = "cbg" + (++bgN), [l, m, d] = t.c;
+  const key = small
+    ? '<g fill="none" stroke="' + m + '" stroke-width="6" stroke-linecap="square"><circle cx="35" cy="56" r="10"/><path d="M45 56H74M64 56V67M74 56V65"/></g>'
+    : '<g fill="none" stroke="' + m + '" stroke-width="3.2" stroke-linecap="square"><circle cx="40" cy="32" r="5.5"/><path d="M45.5 32H62M57 32V38M62 32V37"/></g>';
+  const txt = small ? "" : '<text x="50" y="' + (t.big.length > 3 ? 67 : 69) + '" text-anchor="middle" font-family="Chakra Petch,Segoe UI,sans-serif" font-weight="700" font-size="' + (t.big.length > 3 ? 24 : 30) + '" fill="' + l + '">' + esc(t.big) + '</text><text x="50" y="84" text-anchor="middle" font-family="Chakra Petch,Segoe UI,sans-serif" font-weight="600" font-size="9.5" letter-spacing="3" fill="' + m + '">' + esc(t.sub) + '</text>';
+  return '<svg viewBox="0 0 100 112" aria-hidden="true"><defs><linearGradient id="' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + l + '"/><stop offset=".42" stop-color="' + m + '"/><stop offset=".58" stop-color="' + d + '"/><stop offset="1" stop-color="' + m + '"/></linearGradient></defs>'
+    + '<polygon points="50,2 96,28 96,84 50,110 4,84 4,28" fill="url(#' + u + ')"/>'
+    + '<polygon points="50,10.5 88.5,32.3 88.5,79.7 50,101.5 11.5,79.7 11.5,32.3" fill="#0b0f12" stroke="' + d + '" stroke-width="1.5"/>'
+    + key + txt + '</svg>';
+}
+
+/* ---------- Bilanz in Station 7: Aufgaben-Punkte je Station, aufklappbar bis zur einzelnen Aufgabe ---------- */
+const wrOpen = new Set();
+function renderWrap(){
+  const box = $("wrapup"); if (!box) return;
+  const low = []; let tot = 0, totMax = 0, read = 0;
+  Object.keys(XPI).forEach(id => { if (!isTaskXP(id)) read += S.xp.got[id] || 0; });
+  const rows = STATIONS.slice(0, N_ST - 1).map(([, name], i) => {
+    const k = i + 1, ids = Object.keys(XPI).filter(id => isTaskXP(id) && STAGES[XPI[id].st].k === k);
+    const max = ids.reduce((a, id) => a + XPI[id].max, 0), got = gotOf(ids);
+    const pct = max ? Math.max(0, Math.min(100, Math.round(got / max * 100))) : 0, isLow = got * 2 < max;
+    tot += got; totMax += max; if (isLow) low.push([k, name]);
+    const tasks = PANELS[k].list.map(st => {
+      const its = stageItems(st.id).filter(isTaskXP); if (!its.length) return "";
+      const m = its.reduce((a, id) => a + XPI[id].max, 0), goal = its.reduce((a, id) => a + XPI[id].goal, 0), g = gotOf(its), full = g >= goal;   // Bonus muss nicht sein
+      return '<div class="wt' + (full ? " full" : g * 2 < goal ? " low" : "") + '"><span class="wtn"><b>' + st.num + '</b>' + esc(st.title) + '</span><span class="wtv">' + (full ? "✓ " : "") + sgn(g) + ' <small>/ ' + m + ' XP</small></span>'
+        + (st.reset ? '<button type="button" class="xref" data-retry="' + st.id + '" aria-label="Aufgabe ' + st.num + ' nochmals lösen">↻ Nochmals</button>' : '<span></span>') + '</div>';
+    }).join("");
+    const op = wrOpen.has(k);
+    return '<div class="wrg"><button type="button" class="wr' + (isLow ? " low" : "") + '" data-wr="' + k + '" aria-expanded="' + op + '" aria-controls="wt-' + k + '"><span class="wn"><b>' + k + '</b>' + esc(name) + '</span><span class="wbar" role="img" aria-label="' + pct + ' Prozent"><i style="width:' + pct + '%"></i></span><span class="wv">' + sgn(got) + ' <small>/ ' + max + ' XP</small></span><span class="wc" aria-hidden="true">▶</span></button>'
+      + '<div class="wtasks" id="wt-' + k + '"' + (op ? "" : " hidden") + '>' + tasks + '</div></div>';
+  }).join("");
+  const names = low.map(([k, n]) => "Station " + k + " «" + n + "»"), and = names.length > 1 ? names.slice(0, -1).join(", ") + " und " + names[names.length - 1] : names[0];
+  const msg = low.length
+    ? '<div class="giveup wmsg"><b>Es wäre gut, ' + esc(and) + ' nochmals anzuschauen.</b> Dort haben Sie weniger als die Hälfte der möglichen Punkte geholt. Öffnen Sie die Station oben und lösen Sie einzelne Aufgaben mit «↻ Nochmals» erneut. So verbessern Sie Ihre Punkte und vielleicht sogar Ihre Stufe.<div class="btns">' + low.map(([k]) => '<button type="button" class="xref" data-goto="' + PANELS[k].list.find(t => t.type === "task").id + '">↗ Station ' + k + '</button>').join("") + '</div></div>'
+    : '<p class="wok">In jeder Station haben Sie mindestens die Hälfte der möglichen Punkte geholt.</p>';
+  const r = rankInfo();
+  const head = '<div class="wcert" style="' + tierVars(r.t) + '">' + badgeSVG(r.t, true) + '<span>Ihre Stufe: <b>' + esc(r.t.name) + '</b> · <span class="nw">' + esc(r.t.key) + '</span></span><button type="button" class="xref" data-cert>Zertifikat ansehen</button></div>';
+  box.innerHTML = head + rows + '<div class="wtot"><span>Aufgaben: <b>' + sgn(tot) + '</b> von ' + totMax + ' XP</span><span>Briefings: <b>' + read + '</b> XP</span><span>Total: <b>' + S.xp.t + '</b> XP</span></div>' + msg;
+  paintCertBtn();
+}
+document.addEventListener("click", e => {
+  const w = e.target.closest("[data-wr]");
+  if (w){
+    const k = Number(w.dataset.wr), op = !wrOpen.has(k);
+    if (op) wrOpen.add(k); else wrOpen.delete(k);
+    w.setAttribute("aria-expanded", String(op)); $("wt-" + k).hidden = !op; Snd.click(); return;
+  }
+  const r = e.target.closest("[data-retry]");
+  if (r){
+    const st = STAGES[r.dataset.retry]; if (!st) return;
+    if (cert.open) cert.close();
+    if (isDone(st.id) && !st.retry) retryStage(st, true);
+    jumpTo(st.id); return;
+  }
+  if (e.target.closest("[data-cert]")) openCert(false, true);
+});
+
+/* ---------- Zertifikat ---------- */
+const cert = $("cert"), certBtn = $("cert-open");
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const dateDE = iso => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("de-CH", { day: "numeric", month: "long", year: "numeric" }); };
+function paintCertBtn(){
+  const on = isDone("7.xp"); certBtn.hidden = !on; if (!on) return;
+  const t = rankInfo().t;
+  if (certBtn.dataset.t !== t.id){ certBtn.dataset.t = t.id; certBtn.innerHTML = badgeSVG(t, true); }
+  certBtn.title = "Ihr Zertifikat: Stufe " + t.name; certBtn.setAttribute("aria-label", "Ihr Zertifikat anzeigen, Stufe " + t.name);
+}
+let footN = 0;
+async function certFoot(r){
+  const n = ++footN, date = "Ausgestellt am " + dateDE(S.certAt || todayISO());
+  $("cert-foot").textContent = date;
+  if (!(window.crypto && crypto.subtle && window.TextEncoder)) return;
+  try {
+    const src = ["RSA-Labor", (S.name || "").trim(), r.t.key, r.got, r.goal, S.certAt || ""].join("|");
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(src)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (n === footN) $("cert-foot").textContent = date + " · Fingerabdruck (SHA-256) " + h.slice(0, 16).match(/.{4}/g).join(" ") + " …";
+  } catch(e) {}
+}
+function fillCert(up){
+  const r = rankInfo(), t = r.t;
+  $("cert-card").style.cssText = tierVars(t);
+  $("cert-badge").innerHTML = badgeSVG(t);
+  $("cert-h").textContent = up ? "Aufgestiegen!" : t.id === "r" ? "Geschafft!" : "Gratulation!";
+  $("cert-lead").innerHTML = 'Sie haben die Stufe <b>' + esc(t.name) + '</b> erreicht.';
+  $("cert-key").textContent = t.key + " · " + t.word;
+  $("cert-msg").textContent = t.msg;
+  $("cert-stats").innerHTML = 'Aufgabenpunkte: <b>' + sgn(r.got) + '</b> XP · Quote: <b>' + r.pct + ' %</b><br>Total mit Briefings: <b>' + S.xp.t + '</b> XP';
+  const nx = TIERS[r.ti - 1];
+  $("cert-next").innerHTML = nx
+    ? 'Bis zur Stufe <b>' + esc(nx.name) + '</b> fehlen Ihnen noch <b>' + (needFor(nx, r.goal) - r.got) + ' XP</b>. Lösen Sie dazu einzelne Aufgaben nochmals.'
+    : r.got >= r.max ? 'Das ist die höchste Stufe, und zwar mit allen Punkten. Stärker wird Ihr Schlüssel nicht!' : 'Das ist die höchste Stufe. Stärker wird Ihr Schlüssel nicht!';
+  $("cert-tiers").innerHTML = TIERS.map((x, i) => '<li' + (i === r.ti ? ' class="on"' : '') + ' style="' + tierVars(x) + '">' + badgeSVG(x, true)
+    + '<span><b>' + esc(x.name) + '</b>' + (i === r.ti ? '<span class="tag">Ihre Stufe</span>' : '') + '<br><span class="tk">' + esc(x.key) + ' · ' + esc(x.word) + '</span></span>'
+    + '<span class="tm">' + (x.min ? 'ab ' + x.min + ' % · ' + needFor(x, r.goal) + ' XP' : 'unter ' + TIERS[i - 1].min + ' %') + '</span></li>').join("");
+  $("cert-retry").hidden = r.got >= r.max;
+  $("cert-name").value = S.name || "";
+  certFoot(r);
+}
+function openCert(up, quiet){
+  if (cert.open) return;
+  fillCert(up);
+  try { cert.showModal(); } catch(e){ cert.setAttribute("open", ""); }
+  if (quiet) Snd.click(); else Snd.fanfare();
+  $("cert-close").focus({ preventScroll: true });
+}
+certBtn.addEventListener("click", () => openCert(false, true));
+$("cert-close").addEventListener("click", () => cert.close());
+cert.addEventListener("click", e => { if (e.target === cert) cert.close(); });
+$("cert-name").addEventListener("input", e => { S.name = e.target.value.slice(0, 40); save(); certFoot(rankInfo()); });
+// Vom Zertifikat zur Bilanz: die erste Station mit fehlenden Punkten aufklappen
+$("cert-retry").addEventListener("click", () => {
+  cert.close();
+  for (let k = 1; k < N_ST; k++){ if (PANELS[k].list.some(st => stageItems(st.id).some(id => isTaskXP(id) && (S.xp.got[id] || 0) < XPI[id].max))){ wrOpen.add(k); break; } }
+  hideBack(); if (current !== N_ST) go(N_ST, false, true);
+  renderWrap();
+  requestAnimationFrame(() => scrollToEl(STAGES["7.xp"].el, true));
+});
+const tierLevel = r => TIERS.length - 1 - r.ti;
+// Aufgestiegen? Dann zeigt sich das Zertifikat nochmals
+function checkRank(){
+  if (!isDone("7.xp")) return;
+  const lv = tierLevel(rankInfo());
+  if (typeof S.rank === "number" && lv <= S.rank) return;
+  const up = typeof S.rank === "number";
+  S.rank = lv; S.certAt = todayISO(); save();
+  if (!up) return;
+  certBtn.classList.remove("new"); void certBtn.offsetWidth; certBtn.classList.add("new");
+  setTimeout(() => { if (!intro.open) openCert(true); }, RM ? 400 : 2000);
+}
+// Wenn sich die Bilanz zum ersten Mal öffnet: Zertifikat überreichen
+STAGES["7.xp"].onOpen = () => {
+  if (typeof S.rank !== "number"){ S.rank = tierLevel(rankInfo()); S.certAt = todayISO(); save(); }
+  paintCertBtn(); certBtn.classList.add("new");
+  setTimeout(() => busy.then(() => wait(RM ? 0 : 900)).then(() => { if (!intro.open) openCert(false); }), 0);
+};
+
 /* ---------- Aufbau: Sperren setzen, gespeicherten Fortschritt wiederherstellen ---------- */
+// Briefings, die schon vor dem Punktesystem gelesen wurden, still nachtragen
+Object.values(STAGES).forEach(st => { if (st.type === "read" && isDone(st.id)) XP.silent("R." + st.id, XPR.read); });
 for (let k = 1; k <= N_ST; k++){
   let open = true;   // den Zugang zur Station regelt die Navigation; die Einleitung ist darum nie verriegelt
   PANELS[k].list.forEach(st => {
@@ -2728,11 +3409,15 @@ if (isDone("6.proto")) sflow.show(sflow.len, false);
 if (isDone("3.sort")) sortList.finish(false);
 flowShade();
 if (isDone("6.b")) fakeList.finish(false);
+if (isDone("5.s1")) s1Help.off();
 if (isDone("5.s1") && S.eve.pq){ $("f-n").value = CH.n; showFactor(CHn, BigInt(CH.p), BigInt(CH.q)); }
 calcReady = true; calcSync(false);
+if (isDone("7.xp") && typeof S.rank !== "number"){ S.rank = tierLevel(rankInfo()); S.certAt = todayISO(); save(); }
+renderWrap();
 
 const start = STATIONS.findIndex(s => "#" + s[0] === location.hash);
 go(start >= 0 ? start + 1 : S.unlocked, false);
+if (!S.intro) openIntro();
 })();
 </script>
 </body>
